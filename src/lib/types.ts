@@ -1,5 +1,5 @@
 // 이 파일은 "데이터가 어떤 모양인지"를 정해 두는 곳입니다.
-// 나중에 Supabase로 바꿔도 화면 코드는 이 모양만 믿고 쓰면 됩니다.
+// 화면 코드는 Supabase 표의 칸 이름을 몰라도 되고, 이 모양만 믿고 쓰면 됩니다.
 
 /** 분과 6개 (화면에 보이는 순서 그대로) */
 export const DIVISIONS = [
@@ -20,7 +20,7 @@ export type ClubType = "중앙동아리" | "준동아리";
 
 /** 동아리 한 개 */
 export type Club = {
-  /** 주소(/clubs/3)에 쓰는 번호. CSV의 줄 순서(1부터) */
+  /** 주소(/clubs/3)에 쓰는 번호. Supabase clubs 표의 id */
   id: string;
   name: string;
   division: Division;
@@ -46,6 +46,8 @@ export type CalendarEvent = {
   /** 종류: 모집, 행사, 회의 등 */
   kind: string;
   description: string;
+  /** 예시 일정이면 true (달력에 "예시 일정" 표시) */
+  isSample: boolean;
 };
 
 /** 비어 있는 항목 대신 화면에 보여 줄 문구 */

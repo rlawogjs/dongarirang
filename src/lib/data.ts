@@ -1,13 +1,10 @@
 // 데이터를 가져오는 함수는 전부 이 파일에 모여 있습니다.
-// 지금은 src/data 폴더의 파일을 읽지만, 나중에 Supabase로 바꿀 때는
-// 이 파일의 함수 안쪽만 고치면 됩니다. (화면 코드는 그대로 둬도 됩니다.)
+// Supabase의 clubs, events 표에서 읽어 옵니다.
 import "server-only";
 
-import { readFileSync } from "node:fs";
-import path from "node:path";
+import { cacheLife } from "next/cache";
 
-import { EVENTS } from "@/data/events";
-import { parseCsv } from "@/lib/csv";
+import { getSupabase } from "@/lib/supabase";
 import {
   DIVISIONS,
   type CalendarEvent,
@@ -16,64 +13,112 @@ import {
   type Division,
 } from "@/lib/types";
 
+// 가져온 데이터를 잠깐 기억해 두는 시간(초)입니다.
+// 매번 Supabase에 물어보면 느리기 때문에 30초 동안은 기억해 둔 것을 쓰고,
+// 30초가 지나면 다시 받아 옵니다. → Supabase에서 고친 값이 1분 안에 반영됩니다.
+const CACHE_TIME = {
+  stale: 30, // 브라우저가 화면을 다시 확인하지 않고 쓰는 시간
+  revalidate: 30, // 이 시간이 지나면 서버가 새로 받아 옴
+  expire: 300, // 이 시간 동안 방문이 없었으면 기억해 둔 것을 버림
+};
+
+/** Supabase 표의 한 줄 모양 (칸 이름은 schema.sql과 같습니다) */
+type ClubRow = {
+  id: number;
+  name: string;
+  division: string;
+  activity: string;
+  club_type: string;
+  summary: string | null;
+  description: string | null;
+  recruit_start: string | null;
+  recruit_end: string | null;
+  contact: string | null;
+  instagram: string | null;
+};
+
+type EventRow = {
+  id: number;
+  title: string;
+  event_date: string;
+  event_type: string;
+  description: string | null;
+  is_sample: boolean;
+};
+
 /** 빈 칸은 null로 바꿉니다. (화면에서 "정보 준비 중"으로 표시) */
-function emptyToNull(value: string | undefined): string | null {
+function emptyToNull(value: string | null): string | null {
   const trimmed = value?.trim() ?? "";
   return trimmed === "" ? null : trimmed;
 }
 
-let cachedClubs: Club[] | null = null;
-
-function loadClubsFromCsv(): Club[] {
-  if (cachedClubs) return cachedClubs;
-
-  const file = path.join(process.cwd(), "src", "data", "clubs.csv");
-  const rows = parseCsv(readFileSync(file, "utf8"));
-
-  cachedClubs = rows.map((row, index) => {
-    // 분과 이름이 6개 중 하나가 아니면 바로 알 수 있게 오류를 냅니다.
-    if (!DIVISIONS.includes(row.division as Division)) {
-      throw new Error(`clubs.csv ${index + 2}번째 줄: 알 수 없는 분과 "${row.division}"`);
-    }
-    return {
-      id: String(index + 1),
-      name: row.name,
-      division: row.division as Division,
-      activity: row.activity,
-      clubType: row.club_type as ClubType,
-      summary: emptyToNull(row.summary),
-      description: emptyToNull(row.description),
-      recruitStart: emptyToNull(row.recruit_start),
-      recruitEnd: emptyToNull(row.recruit_end),
-      contact: emptyToNull(row.contact),
-      instagram: emptyToNull(row.instagram),
-    };
-  });
-  return cachedClubs;
-}
-
-/** 동아리 전체 목록 */
+/** 동아리 전체 목록 (번호 순) */
 export async function getClubs(): Promise<Club[]> {
-  return loadClubsFromCsv();
+  "use cache";
+  cacheLife(CACHE_TIME);
+
+  const { data, error } = await getSupabase()
+    .from("clubs")
+    .select(
+      "id, name, division, activity, club_type, summary, description, recruit_start, recruit_end, contact, instagram",
+    )
+    .order("id")
+    .overrideTypes<ClubRow[], { merge: false }>();
+
+  // 연결에 실패하면 오류를 내서, 화면에 "정보를 불러오지 못했어요" 안내가 나오게 합니다.
+  if (error) throw new Error(`동아리 목록을 불러오지 못했습니다: ${error.message}`);
+
+  return data.map((row) => ({
+    id: String(row.id), // 상세 주소(/clubs/번호)에 쓰는 번호 = clubs 표의 id
+    name: row.name,
+    division: row.division as Division,
+    activity: row.activity,
+    clubType: row.club_type as ClubType,
+    summary: emptyToNull(row.summary),
+    description: emptyToNull(row.description),
+    recruitStart: emptyToNull(row.recruit_start),
+    recruitEnd: emptyToNull(row.recruit_end),
+    contact: emptyToNull(row.contact),
+    instagram: emptyToNull(row.instagram),
+  }));
 }
 
-/** 번호로 동아리 한 개 찾기 (없으면 null) */
+/** 번호(clubs 표의 id)로 동아리 한 개 찾기 (없으면 null) */
 export async function getClubById(id: string): Promise<Club | null> {
-  return loadClubsFromCsv().find((club) => club.id === id) ?? null;
+  const clubs = await getClubs();
+  return clubs.find((club) => club.id === id) ?? null;
 }
 
 /** 분과별 동아리 수 */
 export async function getDivisionCounts(): Promise<
   { division: Division; count: number }[]
 > {
-  const clubs = loadClubsFromCsv();
+  const clubs = await getClubs();
   return DIVISIONS.map((division) => ({
     division,
     count: clubs.filter((club) => club.division === division).length,
   }));
 }
 
-/** 달력 일정 목록 (지금은 예시 일정) */
+/** 달력 일정 목록 (날짜 순) */
 export async function getEvents(): Promise<CalendarEvent[]> {
-  return EVENTS;
+  "use cache";
+  cacheLife(CACHE_TIME);
+
+  const { data, error } = await getSupabase()
+    .from("events")
+    .select("id, title, event_date, event_type, description, is_sample")
+    .order("event_date")
+    .overrideTypes<EventRow[], { merge: false }>();
+
+  if (error) throw new Error(`일정을 불러오지 못했습니다: ${error.message}`);
+
+  return data.map((row) => ({
+    id: String(row.id),
+    title: row.title,
+    date: row.event_date,
+    kind: row.event_type,
+    description: row.description ?? "",
+    isSample: row.is_sample,
+  }));
 }

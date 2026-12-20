@@ -173,7 +173,7 @@ export function MonthCalendar({
       <section className="mt-8">
         <div className="flex items-center gap-2">
           <h2 className="type-section">주요 일정</h2>
-          <Badge>예시 일정</Badge>
+          {monthEvents.some((event) => event.isSample) && <Badge>예시 일정</Badge>}
         </div>
         {monthEvents.length > 0 ? (
           <ul className="mt-3 divide-y divide-border border-y border-border">

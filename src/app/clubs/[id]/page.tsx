@@ -9,10 +9,17 @@ import { formatPeriod } from "@/lib/format";
 import { getClubById, getClubs } from "@/lib/data";
 import { EMPTY_TEXT } from "@/lib/types";
 
-// 57개 동아리의 상세 화면을 미리 만들어 두어 빠르게 열리게 합니다.
+// 지금 있는 동아리의 상세 화면을 미리 만들어 두어 빠르게 열리게 합니다.
+// (나중에 Supabase에 추가한 동아리는 처음 열릴 때 만들어집니다.)
 export async function generateStaticParams() {
-  const clubs = await getClubs();
-  return clubs.map((club) => ({ id: club.id }));
+  try {
+    const clubs = await getClubs();
+    return clubs.map((club) => ({ id: club.id }));
+  } catch {
+    // Supabase 연결에 실패해도 여기서 멈추지 않게 합니다.
+    // (그러면 화면 쪽에서 "정보를 불러오지 못했어요" 안내가 나옵니다.)
+    return [{ id: "0" }];
+  }
 }
 
 /** 인스타 칸에 주소 전체가 있든 아이디만 있든 링크로 바꿔 줍니다. */
