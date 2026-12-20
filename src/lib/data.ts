@@ -29,6 +29,7 @@ type ClubRow = {
   division: string;
   activity: string;
   club_type: string;
+  keywords: string | null;
   summary: string | null;
   description: string | null;
   recruit_start: string | null;
@@ -60,7 +61,7 @@ export async function getClubs(): Promise<Club[]> {
   const { data, error } = await getSupabase()
     .from("clubs")
     .select(
-      "id, name, division, activity, club_type, summary, description, recruit_start, recruit_end, contact, instagram",
+      "id, name, division, activity, club_type, keywords, summary, description, recruit_start, recruit_end, contact, instagram",
     )
     .order("id")
     .overrideTypes<ClubRow[], { merge: false }>();
@@ -74,6 +75,7 @@ export async function getClubs(): Promise<Club[]> {
     division: row.division as Division,
     activity: row.activity,
     clubType: row.club_type as ClubType,
+    keywords: row.keywords ?? "", // 검색에만 쓰고 화면에는 보여 주지 않습니다
     summary: emptyToNull(row.summary),
     description: emptyToNull(row.description),
     recruitStart: emptyToNull(row.recruit_start),

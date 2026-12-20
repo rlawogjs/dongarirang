@@ -132,7 +132,7 @@ function SimilarClubSearch({ clubs }: { clubs: Club[] | null }) {
     );
   }
 
-  // 목록 화면과 같은 방식으로, 이름과 활동 내용 둘 다에서 찾습니다.
+  // 목록 화면과 같은 방식으로, 이름·활동·연관 키워드에서 찾습니다.
   const results = query === "" ? [] : filterClubs(clubs, ALL_DIVISIONS, query);
 
   return (

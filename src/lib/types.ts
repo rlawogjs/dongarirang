@@ -26,6 +26,8 @@ export type Club = {
   division: Division;
   activity: string;
   clubType: ClubType;
+  /** 검색에만 쓰는 연관 키워드(쉼표로 구분). 화면에는 보여 주지 않습니다. */
+  keywords: string;
   // 아래 항목은 아직 조사 전이라 비어 있을 수 있습니다(null = 정보 준비 중).
   summary: string | null;
   description: string | null;
