@@ -22,3 +22,9 @@ export function pad2(value: number): string {
 export function toDateKey(year: number, monthIndex: number, day: number): string {
   return `${year}-${pad2(monthIndex + 1)}-${pad2(day)}`;
 }
+
+/** 인스타 칸에 주소 전체가 있든 아이디만 있든 링크 주소로 바꿔 줍니다. */
+export function instagramUrl(value: string): string {
+  if (/^https?:\/\//.test(value)) return value;
+  return `https://www.instagram.com/${value.replace(/^@/, "")}`;
+}

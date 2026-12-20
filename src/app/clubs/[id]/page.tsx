@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import { Suspense, type ReactNode } from "react";
 
 import { Badge } from "@/components/ui/badge";
-import { formatPeriod } from "@/lib/format";
+import { formatPeriod, instagramUrl } from "@/lib/format";
 import { getClubById, getClubs } from "@/lib/data";
 import { EMPTY_TEXT } from "@/lib/types";
 
@@ -20,12 +20,6 @@ export async function generateStaticParams() {
     // (그러면 화면 쪽에서 "정보를 불러오지 못했어요" 안내가 나옵니다.)
     return [{ id: "0" }];
   }
-}
-
-/** 인스타 칸에 주소 전체가 있든 아이디만 있든 링크로 바꿔 줍니다. */
-function instagramUrl(value: string) {
-  if (/^https?:\/\//.test(value)) return value;
-  return `https://www.instagram.com/${value.replace(/^@/, "")}`;
 }
 
 function InfoRow({ label, children }: { label: string; children: ReactNode }) {

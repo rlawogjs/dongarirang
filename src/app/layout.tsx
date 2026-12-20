@@ -3,6 +3,7 @@
 import type { Metadata, Viewport } from "next";
 import { Noto_Sans_KR } from "next/font/google";
 
+import { ChatWidget } from "@/components/chat-widget";
 import { SiteNav } from "@/components/site-nav";
 
 import "./globals.css";
@@ -34,6 +35,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <div className="mx-auto w-full max-w-[480px] px-5 pb-20 md:max-w-[1104px] md:px-8 md:pb-16">
           {children}
         </div>
+        {/* 모든 화면 오른쪽 아래에 떠 있는 "동아리랑 도우미" 채팅 버튼 */}
+        <ChatWidget />
       </body>
     </html>
   );
