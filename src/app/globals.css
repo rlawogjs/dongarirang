@@ -1,26 +1,126 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
+/* ==========================================================================
+   디자인 값 모음 — 색을 바꾸고 싶으면 여기 한 군데만 고치면 됩니다.
+   ========================================================================== */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* 색 */
+  --color-bg: #ffffff; /* 바탕 */
+  --color-text: #14181f; /* 기본 글자 */
+  --color-text-sub: #5b6472; /* 보조 글자 */
+  --color-navy: #1d3a8a; /* 강조색(남색) */
+  --color-surface: #f3f5f9; /* 옅은 면 */
+  --color-divider: #e1e5ec; /* 구분선 */
+  --color-input-border: #c9d0db; /* 입력창 테두리 */
+
+  /* 모서리 */
+  --radius: 8px; /* 버튼·입력창·카드 */
+  --radius-badge: 4px; /* 작은 표시(배지) */
+
+  /* ------------------------------------------------------------------------
+     아래는 shadcn/ui 부품이 쓰는 이름에 위의 색을 연결한 것입니다.
+     (직접 고칠 필요 없음 — 위 값만 바꾸면 따라옵니다.)
+     ------------------------------------------------------------------------ */
+  --background: var(--color-bg);
+  --foreground: var(--color-text);
+  --card: var(--color-bg);
+  --card-foreground: var(--color-text);
+  --popover: var(--color-bg);
+  --popover-foreground: var(--color-text);
+  --primary: var(--color-navy);
+  --primary-foreground: var(--color-bg);
+  --secondary: var(--color-surface);
+  --secondary-foreground: var(--color-text);
+  --muted: var(--color-surface);
+  --muted-foreground: var(--color-text-sub);
+  --accent: var(--color-surface);
+  --accent-foreground: var(--color-text);
+  --border: var(--color-divider);
+  --input: var(--color-input-border);
+  --ring: var(--color-navy);
 }
 
+/* Tailwind에서 bg-primary, text-muted-foreground 같은 이름으로 쓸 수 있게 연결 */
 @theme inline {
+  --font-sans:
+    var(--font-noto-sans-kr), "Apple SD Gothic Neo", "Malgun Gothic", system-ui,
+    sans-serif;
+  --font-heading: var(--font-sans);
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* rounded-lg = 8px, rounded-sm = 4px 로만 씁니다. */
+  --radius-sm: var(--radius-badge);
+  --radius-md: var(--radius);
+  --radius-lg: var(--radius);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* ==========================================================================
+   글자 크기 — type-hero, type-title 같은 이름으로 씁니다.
+   ========================================================================== */
+@utility type-hero {
+  /* 홈 큰 제목 */
+  font-size: 28px;
+  line-height: 1.35;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+@utility type-title {
+  /* 화면 제목 */
+  font-size: 22px;
+  line-height: 1.4;
+  font-weight: 700;
+}
+@utility type-section {
+  /* 구역 제목 */
+  font-size: 17px;
+  line-height: 1.4;
+  font-weight: 700;
+}
+@utility type-name {
+  /* 동아리 이름 */
+  font-size: 16px;
+  line-height: 1.4;
+  font-weight: 700;
+}
+@utility type-body {
+  /* 본문 */
+  font-size: 15px;
+  line-height: 1.6;
+}
+@utility type-sub {
+  /* 보조 설명 */
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
   }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  html {
+    @apply font-sans;
+  }
+  body {
+    @apply bg-background text-foreground type-body;
+    word-break: keep-all; /* 한글이 단어 중간에서 끊기지 않게 */
+  }
 }
