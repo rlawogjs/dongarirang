@@ -31,8 +31,8 @@ function menuColor(active: boolean) {
 function Nav({ pathname }: { pathname: string | null }) {
   return (
     <>
-      {/* 넓은 화면: 위쪽 메뉴 (md 미만에서는 숨김) */}
-      <header className="hidden border-b border-border md:block">
+      {/* 넓은 화면: 위쪽 메뉴 (md 미만에서는 숨김) — 바로 아래 이어지는 화면 위쪽 색 면과 같은 색 */}
+      <header className="hidden bg-tint md:block">
         <div className="mx-auto flex h-16 w-full max-w-[1104px] items-center justify-between px-8">
           <Link href="/" className="type-section flex h-11 items-center font-black text-primary">
             동아리랑

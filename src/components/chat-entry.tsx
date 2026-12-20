@@ -43,7 +43,7 @@ export function ChatEntryButton() {
 
 const EXAMPLES = ["운동하고 싶은데 뭐가 있어?", "동아리 만들려면 어떻게 해?"];
 
-/** 홈 화면 전용: 누르면 채팅 창이 열리면서 그 질문이 바로 전송되는 예시 질문 두 줄 */
+/** 홈 화면 전용(위쪽 색 면 안이라 흰 바탕): 누르면 채팅 창이 열리면서 그 질문이 바로 전송되는 예시 질문 두 줄 */
 export function ChatExamples() {
   return (
     <div className="type-sub mt-3 flex flex-col gap-2 md:flex-row md:items-center">
@@ -54,7 +54,7 @@ export function ChatExamples() {
             <button
               type="button"
               onClick={() => openChat(example)}
-              className="flex min-h-11 w-full cursor-pointer items-center rounded-lg bg-muted px-3 text-left font-medium whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+              className="flex min-h-11 w-full cursor-pointer items-center rounded-lg bg-background px-3 text-left font-medium whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
             >
               {example}
             </button>

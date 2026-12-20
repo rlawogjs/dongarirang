@@ -7,10 +7,16 @@ import { Suspense, useState } from "react";
 
 import { SearchWithChat } from "@/components/chat-entry";
 import { CLUB_LIST_CLASS, ClubRow } from "@/components/club-row";
+import { PageBody, PageTop } from "@/components/page-frame";
 import { SearchField } from "@/components/search-field";
 import { divisionColor } from "@/lib/division-colors";
 import { filterClubs, normalizeDivision } from "@/lib/filter";
-import { ALL_DIVISIONS, DIVISIONS, type Club, type Division } from "@/lib/types";
+import {
+  ALL_DIVISIONS,
+  DIVISIONS,
+  type Club,
+  type Division,
+} from "@/lib/types";
 
 type DivisionChoice = Division | typeof ALL_DIVISIONS;
 
@@ -50,65 +56,77 @@ function ClubBrowserView({
 
   return (
     <>
-      <SearchWithChat className="mt-4 md:max-w-[780px]">
-        <form
-          role="search"
-          onSubmit={(event) => {
-            event.preventDefault();
-            router.replace(buildHref(division, text), { scroll: false });
-          }}
+      {/* 위쪽 색 면: 화면 제목 ~ 검색창과 도우미 버튼 */}
+      <PageTop>
+        <h1 className="type-title pt-6 md:pt-10">동아리</h1>
+        <SearchWithChat className="mt-4 md:max-w-[780px]">
+          <form
+            role="search"
+            onSubmit={(event) => {
+              event.preventDefault();
+              router.replace(buildHref(division, text), { scroll: false });
+            }}
+          >
+            <SearchField
+              value={text}
+              onChange={(event) => setText(event.target.value)}
+            />
+          </form>
+        </SearchWithChat>
+      </PageTop>
+
+      <PageBody>
+        {/* 휴대폰은 여러 줄, 넓은 화면은 한 줄 */}
+        <ul
+          className="mt-5 flex flex-wrap gap-2 md:flex-nowrap"
+          aria-label="분과 선택"
         >
-          <SearchField value={text} onChange={(event) => setText(event.target.value)} />
-        </form>
-      </SearchWithChat>
-
-      {/* 휴대폰은 여러 줄, 넓은 화면은 한 줄 */}
-      <ul className="mt-4 flex flex-wrap gap-2 md:flex-nowrap" aria-label="분과 선택">
-        {CHOICES.map((choice) => {
-          const selected = choice === division;
-          // "전체"는 남색 기준, 분과 버튼은 그 분과의 색 (선택되면 진한 바탕 + 흰 글자)
-          const color =
-            choice === ALL_DIVISIONS
-              ? selected
-                ? "bg-primary text-primary-foreground"
-                : "bg-muted text-foreground"
-              : selected
-                ? divisionColor(choice).solid
-                : divisionColor(choice).soft;
-          return (
-            <li key={choice}>
-              <Link
-                href={buildHref(choice, text)}
-                replace
-                scroll={false}
-                aria-current={selected ? "true" : undefined}
-                className={`flex h-11 items-center rounded-lg px-3.5 font-bold whitespace-nowrap ${color}`}
-              >
-                {choice}
-              </Link>
-            </li>
-          );
-        })}
-      </ul>
-
-      <p className="type-sub mt-6 text-muted-foreground" aria-live="polite">
-        {division}
-        {query !== "" && ` · "${query}" 검색`} · {results.length}개
-      </p>
-
-      {results.length > 0 ? (
-        <ul className={`mt-2 ${CLUB_LIST_CLASS}`}>
-          {results.map((club) => (
-            <li key={club.id}>
-              <ClubRow club={club} />
-            </li>
-          ))}
+          {CHOICES.map((choice) => {
+            const selected = choice === division;
+            // "전체"는 남색 기준, 분과 버튼은 그 분과의 색 (선택되면 진한 바탕 + 흰 글자)
+            const color =
+              choice === ALL_DIVISIONS
+                ? selected
+                  ? "bg-primary text-primary-foreground"
+                  : "bg-muted text-foreground"
+                : selected
+                  ? divisionColor(choice).solid
+                  : divisionColor(choice).soft;
+            return (
+              <li key={choice}>
+                <Link
+                  href={buildHref(choice, text)}
+                  replace
+                  scroll={false}
+                  aria-current={selected ? "true" : undefined}
+                  className={`flex h-11 items-center rounded-lg px-3.5 font-bold whitespace-nowrap ${color}`}
+                >
+                  {choice}
+                </Link>
+              </li>
+            );
+          })}
         </ul>
-      ) : (
-        <p className="mt-2 border-y border-border py-12 text-center text-muted-foreground">
-          찾는 동아리가 없어요. 다른 말로 검색해 보세요.
+
+        <p className="type-sub mt-6 text-muted-foreground" aria-live="polite">
+          {division}
+          {query !== "" && ` · "${query}" 검색`} · {results.length}개
         </p>
-      )}
+
+        {results.length > 0 ? (
+          <ul className={`mt-2 ${CLUB_LIST_CLASS}`}>
+            {results.map((club) => (
+              <li key={club.id}>
+                <ClubRow club={club} />
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="mt-2 border-y border-border py-12 text-center text-muted-foreground">
+            찾는 동아리가 없어요. 다른 말로 검색해 보세요.
+          </p>
+        )}
+      </PageBody>
     </>
   );
 }

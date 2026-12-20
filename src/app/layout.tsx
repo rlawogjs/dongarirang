@@ -1,5 +1,5 @@
 // 모든 화면을 감싸는 공통 틀입니다.
-// 글꼴을 불러오고, 내용을 가운데로 맞추고(휴대폰 480px, 넓은 화면 1040px), 메뉴를 붙입니다.
+// 글꼴을 불러오고 메뉴를 붙입니다. 내용을 가운데로 맞추는 일은 각 화면의 틀(page-frame.tsx)이 합니다.
 import type { Metadata, Viewport } from "next";
 import { Noto_Sans_KR } from "next/font/google";
 
@@ -30,11 +30,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="ko" className={`${notoSansKr.variable} h-full antialiased`}>
       <body className="min-h-full">
         <SiteNav />
-        {/* 휴대폰: 최대 480px, 아래 고정 탭에 가려지지 않게 아래를 비움(pb-20)
-            넓은 화면(md): 내용 최대 1040px + 좌우 여백 32px씩 = 1104px */}
-        <div className="mx-auto w-full max-w-[480px] px-5 pb-20 md:max-w-[1104px] md:px-8 md:pb-16">
-          {children}
-        </div>
+        {/* 휴대폰: 아래 고정 탭에 가려지지 않게 아래를 비움(pb-20) */}
+        <div className="pb-20 md:pb-16">{children}</div>
         {/* "동아리랑 도우미" 채팅 창 — 평소에는 안 보이고, 각 화면의 도우미 버튼을 누르면 열립니다. */}
         <ChatWidget />
       </body>

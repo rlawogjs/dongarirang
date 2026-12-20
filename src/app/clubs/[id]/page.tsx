@@ -5,10 +5,10 @@ import { notFound } from "next/navigation";
 import { Suspense, type ReactNode } from "react";
 
 import { DivisionPill } from "@/components/club-row";
+import { PageBody, PageTop } from "@/components/page-frame";
 import { Badge } from "@/components/ui/badge";
 import { formatPeriod, instagramUrl } from "@/lib/format";
 import { getClubById, getClubs } from "@/lib/data";
-import { divisionColor } from "@/lib/division-colors";
 import { EMPTY_TEXT } from "@/lib/types";
 
 // 지금 있는 동아리의 상세 화면을 미리 만들어 두어 빠르게 열리게 합니다.
@@ -27,7 +27,9 @@ export async function generateStaticParams() {
 function InfoRow({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div className="flex gap-4 py-3">
-      <dt className="type-sub w-20 shrink-0 pt-0.5 text-muted-foreground">{label}</dt>
+      <dt className="type-sub w-20 shrink-0 pt-0.5 text-muted-foreground">
+        {label}
+      </dt>
       <dd className="min-w-0 flex-1 whitespace-pre-line">{children}</dd>
     </div>
   );
@@ -41,19 +43,32 @@ function ValueOrEmpty({ value }: { value: string | null }) {
   return <>{value}</>;
 }
 
+function BackLink() {
+  return (
+    <Link
+      href="/clubs"
+      className="type-sub -ml-1 flex h-14 w-fit items-center gap-0.5 text-muted-foreground"
+    >
+      <ChevronLeft aria-hidden className="size-5" />
+      동아리 목록
+    </Link>
+  );
+}
+
 export default function ClubDetailPage(props: PageProps<"/clubs/[id]">) {
   return (
-    <main className="md:mx-auto md:max-w-[720px] md:pt-4">
-      <Link
-        href="/clubs"
-        className="type-sub -ml-1 flex h-14 w-fit items-center gap-0.5 text-muted-foreground"
-      >
-        <ChevronLeft aria-hidden className="size-5" />
-        동아리 목록
-      </Link>
-
+    <main>
       {/* 주소의 번호를 읽어 내용을 채우는 동안, 위쪽 틀은 먼저 보여 줍니다. */}
-      <Suspense fallback={<div className="min-h-96" aria-hidden />}>
+      <Suspense
+        fallback={
+          <>
+            <PageTop narrow>
+              <BackLink />
+            </PageTop>
+            <div className="min-h-96" aria-hidden />
+          </>
+        }
+      >
         <ClubDetail params={props.params} />
       </Suspense>
     </main>
@@ -69,54 +84,54 @@ async function ClubDetail({ params }: { params: Promise<{ id: string }> }) {
 
   return (
     <>
-      {/* 화면 맨 위(넓은 화면에서는 위쪽 메뉴 바로 아래)에 화면 폭 전체로 깔리는 분과 옅은 색 띠 */}
-      <div
-        aria-hidden
-        className={`absolute inset-x-0 top-0 h-2 md:top-[65px] ${divisionColor(club.division).band}`}
-      />
+      {/* 위쪽 색 면: 목록으로 돌아가기 ~ 분과 배지 ~ 이름 ~ 설명 */}
+      <PageTop narrow>
+        <BackLink />
+        <header>
+          <DivisionPill division={club.division} onTint />
+          <div className="mt-2 flex items-center gap-2">
+            <h1 className="type-title">{club.name}</h1>
+            {club.clubType === "준동아리" && <Badge>준동아리</Badge>}
+          </div>
+          <p className="mt-1 text-muted-foreground">
+            {club.division} · {club.activity}
+          </p>
+        </header>
+      </PageTop>
 
-      <header className="border-b border-border pb-5">
-        <DivisionPill division={club.division} />
-        <div className="mt-2 flex items-center gap-2">
-          <h1 className="type-title">{club.name}</h1>
-          {club.clubType === "준동아리" && <Badge>준동아리</Badge>}
-        </div>
-        <p className="mt-1 text-muted-foreground">
-          {club.division} · {club.activity}
-        </p>
-      </header>
-
-      <dl className="divide-y divide-border border-b border-border">
-        <InfoRow label="분과">{club.division}</InfoRow>
-        <InfoRow label="활동">{club.activity}</InfoRow>
-        <InfoRow label="구분">{club.clubType}</InfoRow>
-        <InfoRow label="한 줄 소개">
-          <ValueOrEmpty value={club.summary} />
-        </InfoRow>
-        <InfoRow label="상세 소개">
-          <ValueOrEmpty value={club.description} />
-        </InfoRow>
-        <InfoRow label="모집 기간">
-          <ValueOrEmpty value={period} />
-        </InfoRow>
-        <InfoRow label="연락처">
-          <ValueOrEmpty value={club.contact} />
-        </InfoRow>
-        <InfoRow label="인스타그램">
-          {club.instagram === null ? (
-            <ValueOrEmpty value={null} />
-          ) : (
-            <a
-              href={instagramUrl(club.instagram)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="-my-2.5 flex min-h-11 items-center font-medium break-all text-primary underline underline-offset-4"
-            >
-              {club.instagram}
-            </a>
-          )}
-        </InfoRow>
-      </dl>
+      <PageBody narrow>
+        <dl className="mt-2 divide-y divide-border border-b border-border">
+          <InfoRow label="분과">{club.division}</InfoRow>
+          <InfoRow label="활동">{club.activity}</InfoRow>
+          <InfoRow label="구분">{club.clubType}</InfoRow>
+          <InfoRow label="한 줄 소개">
+            <ValueOrEmpty value={club.summary} />
+          </InfoRow>
+          <InfoRow label="상세 소개">
+            <ValueOrEmpty value={club.description} />
+          </InfoRow>
+          <InfoRow label="모집 기간">
+            <ValueOrEmpty value={period} />
+          </InfoRow>
+          <InfoRow label="연락처">
+            <ValueOrEmpty value={club.contact} />
+          </InfoRow>
+          <InfoRow label="인스타그램">
+            {club.instagram === null ? (
+              <ValueOrEmpty value={null} />
+            ) : (
+              <a
+                href={instagramUrl(club.instagram)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="-my-2.5 flex min-h-11 items-center font-medium break-all text-primary underline underline-offset-4"
+              >
+                {club.instagram}
+              </a>
+            )}
+          </InfoRow>
+        </dl>
+      </PageBody>
     </>
   );
 }

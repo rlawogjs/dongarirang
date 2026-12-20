@@ -2,6 +2,7 @@
 import type { Metadata } from "next";
 
 import { MonthCalendar, type Recruitment } from "@/components/month-calendar";
+import { PageBody, PageTop } from "@/components/page-frame";
 import { getClubs, getEvents } from "@/lib/data";
 
 export const metadata: Metadata = { title: "달력 | 동아리랑" };
@@ -21,9 +22,13 @@ export default async function CalendarPage() {
     }));
 
   return (
-    <main className="pt-6 md:mx-auto md:max-w-[720px] md:pt-10">
-      <h1 className="type-title">달력</h1>
-      <MonthCalendar events={events} recruitments={recruitments} />
+    <main>
+      <PageTop narrow>
+        <h1 className="type-title pt-6 md:pt-10">달력</h1>
+      </PageTop>
+      <PageBody narrow>
+        <MonthCalendar events={events} recruitments={recruitments} />
+      </PageBody>
     </main>
   );
 }

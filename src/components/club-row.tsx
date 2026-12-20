@@ -5,10 +5,17 @@ import Link from "next/link";
 import { divisionColor } from "@/lib/division-colors";
 
 /** 분과 이름 알약 배지 (그 분과의 옅은 바탕 + 진한 글자, 12px 굵게) */
-export function DivisionPill({ division }: { division: string }) {
+export function DivisionPill({
+  division,
+  onTint = false,
+}: {
+  division: string;
+  /** 위쪽 색 면 위에 놓일 때: 옅은 바탕끼리 묻히지 않게 흰 테두리(2px)를 두릅니다. */
+  onTint?: boolean;
+}) {
   return (
     <span
-      className={`inline-flex h-6 w-fit shrink-0 items-center rounded-full px-2.5 text-[12px] leading-none font-bold whitespace-nowrap ${divisionColor(division).soft}`}
+      className={`inline-flex h-6 w-fit shrink-0 items-center rounded-full px-2.5 text-[12px] leading-none font-bold whitespace-nowrap ${divisionColor(division).soft} ${onTint ? "ring-2 ring-background" : ""}`}
     >
       {division}
     </span>

@@ -3,6 +3,7 @@
 
 import { useEffect } from "react";
 
+import { PageBody } from "@/components/page-frame";
 import { Button } from "@/components/ui/button";
 
 export default function ErrorPage({
@@ -18,15 +19,20 @@ export default function ErrorPage({
   }, [error]);
 
   return (
-    <main className="pt-6 md:mx-auto md:max-w-[720px] md:pt-10">
-      <p role="alert" className="border-y border-border py-12 text-center text-muted-foreground">
-        정보를 불러오지 못했어요. 잠시 후 다시 시도해 주세요.
-      </p>
-      <div className="mt-4 flex justify-center">
-        <Button variant="outline" onClick={() => retry()}>
-          다시 시도
-        </Button>
-      </div>
+    <main className="pt-6 md:pt-10">
+      <PageBody narrow>
+        <p
+          role="alert"
+          className="border-y border-border py-12 text-center text-muted-foreground"
+        >
+          정보를 불러오지 못했어요. 잠시 후 다시 시도해 주세요.
+        </p>
+        <div className="mt-4 flex justify-center">
+          <Button variant="outline" onClick={() => retry()}>
+            다시 시도
+          </Button>
+        </div>
+      </PageBody>
     </main>
   );
 }

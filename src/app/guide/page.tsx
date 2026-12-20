@@ -2,6 +2,7 @@
 import type { Metadata } from "next";
 
 import { GuideSteps } from "@/components/guide-steps";
+import { PageBody, PageTop } from "@/components/page-frame";
 import { GUIDE_INTRO, GUIDE_NOTES, GUIDE_TITLE } from "@/data/guide";
 import { getClubs } from "@/lib/data";
 import type { Club } from "@/lib/types";
@@ -19,17 +20,21 @@ export default async function GuidePage() {
   }
 
   return (
-    <main className="pt-6 md:mx-auto md:max-w-[720px] md:pt-10">
-      <h1 className="type-title">{GUIDE_TITLE}</h1>
-      <p className="mt-2 text-muted-foreground">{GUIDE_INTRO}</p>
+    <main>
+      <PageTop narrow>
+        <h1 className="type-title pt-6 md:pt-10">{GUIDE_TITLE}</h1>
+        <p className="mt-2 text-muted-foreground">{GUIDE_INTRO}</p>
+      </PageTop>
 
-      <GuideSteps clubs={clubs} />
+      <PageBody narrow>
+        <GuideSteps clubs={clubs} />
 
-      <aside className="type-sub mt-8 space-y-2 rounded-lg bg-muted px-4 py-4 text-muted-foreground">
-        {GUIDE_NOTES.map((note) => (
-          <p key={note}>{note}</p>
-        ))}
-      </aside>
+        <aside className="type-sub mt-8 space-y-2 rounded-lg bg-muted px-4 py-4 text-muted-foreground">
+          {GUIDE_NOTES.map((note) => (
+            <p key={note}>{note}</p>
+          ))}
+        </aside>
+      </PageBody>
     </main>
   );
 }

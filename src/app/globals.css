@@ -18,6 +18,7 @@
   --color-sun: #dc2626; /* 달력 일요일·공휴일(빨강) */
 
   --color-highlight: #ffe27a; /* 홈 큰 제목의 형광펜 바탕 */
+  --color-tint-bg: #e8eefb; /* 각 화면 맨 위의 옅은 남색 면 */
 
   /* 분과 색 — 분과마다 옅은 바탕색(-soft)과 진한 글자색 한 쌍 */
   --div-individual-soft: #e3eeff; /* 개인스포츠레저 */
@@ -29,7 +30,7 @@
   --div-creative-soft: #ffe3ee; /* 창작예술 */
   --div-creative: #b01e5a;
   --div-service-soft: #fff0cc; /* 종교봉사 */
-  --div-service: #8a5a00;
+  --div-service: #7a4f00;
   --div-academic-soft: #d9f4f4; /* 학술응용 */
   --div-academic: #0b6a6e;
 
@@ -98,6 +99,7 @@
   --color-div-performance: var(--div-performance);
   --color-div-creative-soft: var(--div-creative-soft);
   --color-div-creative: var(--div-creative);
+  --color-tint: var(--color-tint-bg);
   --color-div-service-soft: var(--div-service-soft);
   --color-div-service: var(--div-service);
   --color-div-academic-soft: var(--div-academic-soft);
