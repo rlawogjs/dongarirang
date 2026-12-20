@@ -20,7 +20,7 @@ export default async function CalendarPage() {
     }));
 
   return (
-    <main className="pt-6">
+    <main className="pt-6 md:mx-auto md:max-w-[720px] md:pt-10">
       <h1 className="type-title">달력</h1>
       <MonthCalendar events={events} recruitments={recruitments} />
     </main>

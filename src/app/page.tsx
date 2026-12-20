@@ -11,12 +11,13 @@ export default async function HomePage() {
 
   return (
     <main>
-      <header className="flex h-14 items-center justify-between">
+      {/* 휴대폰 전용 머리줄 — 넓은 화면에서는 위쪽 메뉴에 로고가 있어서 숨깁니다. */}
+      <header className="flex h-14 items-center justify-between md:hidden">
         <span className="type-section text-primary">동아리랑</span>
         <span className="type-sub text-muted-foreground">글로벌캠퍼스</span>
       </header>
 
-      <section className="pt-4">
+      <section className="pt-4 md:pt-12">
         <h1 className="type-hero">
           나에게 맞는 동아리,
           <br />
@@ -26,19 +27,19 @@ export default async function HomePage() {
           {counts.length}개 분과 {clubs.length}개 동아리를 분과별로 둘러보세요.
         </p>
         {/* 검색하면 /clubs?q=검색어 로 이동합니다. */}
-        <Form action="/clubs" role="search" className="mt-5">
+        <Form action="/clubs" role="search" className="mt-5 md:max-w-[560px]">
           <SearchField />
         </Form>
       </section>
 
-      <section className="mt-8">
+      <section className="mt-8 md:mt-12">
         <h2 className="type-section">분과별 보기</h2>
-        <ul className="mt-3 grid grid-cols-2 gap-2">
+        <ul className="mt-3 grid grid-cols-2 gap-2 md:grid-cols-3">
           {counts.map(({ division, count }) => (
             <li key={division}>
               <Link
                 href={`/clubs?division=${encodeURIComponent(division)}`}
-                className="flex h-12 items-center justify-between gap-2 rounded-lg border border-border px-3"
+                className="flex h-12 items-center justify-between gap-2 rounded-lg bg-muted px-3 md:px-4"
               >
                 <span className="font-medium">{division}</span>
                 <span className="font-bold text-primary">{count}</span>
@@ -48,7 +49,7 @@ export default async function HomePage() {
         </ul>
       </section>
 
-      <section className="mt-8">
+      <section className="mt-8 md:mt-12">
         <div className="flex items-center justify-between">
           <h2 className="type-section">동아리 둘러보기</h2>
           <Link

@@ -40,7 +40,7 @@ function ValueOrEmpty({ value }: { value: string | null }) {
 
 export default function ClubDetailPage(props: PageProps<"/clubs/[id]">) {
   return (
-    <main>
+    <main className="md:mx-auto md:max-w-[720px] md:pt-4">
       <Link
         href="/clubs"
         className="type-sub -ml-1 flex h-14 w-fit items-center gap-0.5 text-muted-foreground"

@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useState } from "react";
 
-import { ClubRow } from "@/components/club-row";
+import { CLUB_LIST_CLASS, CLUB_LIST_ITEM_CLASS, ClubRow } from "@/components/club-row";
 import { SearchField } from "@/components/search-field";
 import { filterClubs, normalizeDivision } from "@/lib/filter";
 import { ALL_DIVISIONS, DIVISIONS, type Club, type Division } from "@/lib/types";
@@ -50,7 +50,7 @@ function ClubBrowserView({
     <>
       <form
         role="search"
-        className="mt-4"
+        className="mt-4 md:max-w-[560px]"
         onSubmit={(event) => {
           event.preventDefault();
           router.replace(buildHref(division, text), { scroll: false });
@@ -59,7 +59,8 @@ function ClubBrowserView({
         <SearchField value={text} onChange={(event) => setText(event.target.value)} />
       </form>
 
-      <ul className="mt-4 flex flex-wrap gap-2" aria-label="분과 선택">
+      {/* 휴대폰은 여러 줄, 넓은 화면은 한 줄 */}
+      <ul className="mt-4 flex flex-wrap gap-2 md:flex-nowrap" aria-label="분과 선택">
         {CHOICES.map((choice) => {
           const selected = choice === division;
           return (
@@ -69,7 +70,7 @@ function ClubBrowserView({
                 replace
                 scroll={false}
                 aria-current={selected ? "true" : undefined}
-                className={`flex h-11 items-center rounded-lg px-3.5 font-medium ${
+                className={`flex h-11 items-center rounded-lg px-3.5 font-medium whitespace-nowrap ${
                   selected
                     ? "bg-primary text-primary-foreground"
                     : "bg-muted text-foreground"
@@ -88,9 +89,9 @@ function ClubBrowserView({
       </p>
 
       {results.length > 0 ? (
-        <ul className="mt-2 divide-y divide-border border-y border-border">
+        <ul className={`mt-2 ${CLUB_LIST_CLASS}`}>
           {results.map((club) => (
-            <li key={club.id}>
+            <li key={club.id} className={CLUB_LIST_ITEM_CLASS}>
               <ClubRow club={club} />
             </li>
           ))}

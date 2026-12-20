@@ -10,7 +10,7 @@ export default async function ClubsPage() {
   const clubs = await getClubs();
 
   return (
-    <main className="pt-6">
+    <main className="pt-6 md:pt-10">
       <h1 className="type-title">동아리</h1>
       <ClubBrowser clubs={clubs} />
     </main>

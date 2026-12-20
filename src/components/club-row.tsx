@@ -4,6 +4,14 @@ import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
 import type { Club } from "@/lib/types";
 
+/**
+ * 동아리 줄을 담는 목록의 모양입니다. (홈·목록 화면 공통)
+ * 휴대폰은 1열, 넓은 화면(md)은 2열이고 줄마다 구분선이 있습니다.
+ */
+export const CLUB_LIST_CLASS = "grid md:grid-cols-2 md:gap-x-8";
+export const CLUB_LIST_ITEM_CLASS =
+  "border-b border-border first:border-t md:[&:nth-child(2)]:border-t";
+
 export function ClubRow({
   club,
   showDivision = false,

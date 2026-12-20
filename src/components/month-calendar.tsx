@@ -1,4 +1,5 @@
-// 월별 달력입니다. 일정이 있는 날에는 남색 점, 모집 기간인 날에는 옅은 면 색을 칠합니다.
+// 월별 달력입니다. 모집 기간인 날에는 옅은 면 색을 칠합니다.
+// 일정이 있는 날은 휴대폰에서는 남색 점, 넓은 화면에서는 칸 안에 일정 제목을 보여 줍니다.
 "use client";
 
 import { ChevronLeft, ChevronRight } from "lucide-react";
@@ -73,7 +74,7 @@ export function MonthCalendar({
   const monthEvents = events
     .filter((event) => monthStart <= event.date && event.date <= monthEnd)
     .sort((a, b) => a.date.localeCompare(b.date));
-  const eventDates = new Set(monthEvents.map((event) => event.date));
+  const eventsOn = (dateKey: string) => monthEvents.filter((event) => event.date === dateKey);
 
   // 이 달과 모집 기간이 겹치는 동아리
   const monthRecruitments = recruitments.filter(
@@ -115,7 +116,8 @@ export function MonthCalendar({
 
           const dateKey = toDateKey(year, monthIndex, day);
           const isToday = dateKey === today;
-          const hasEvent = eventDates.has(dateKey);
+          const dayEvents = eventsOn(dateKey);
+          const hasEvent = dayEvents.length > 0;
           const recruiting = monthRecruitments.some((r) =>
             isWithin(dateKey, r.start, r.end),
           );
@@ -123,14 +125,24 @@ export function MonthCalendar({
           return (
             <div
               key={dateKey}
-              className={`mx-0.5 flex h-12 flex-col items-center justify-center rounded-lg border ${
-                isToday ? "border-primary" : "border-transparent"
+              className={`mx-0.5 flex h-12 flex-col items-center justify-center rounded-lg border md:h-24 md:items-start md:justify-start md:overflow-hidden md:p-2 md:text-left ${
+                isToday ? "border-primary" : "border-transparent md:border-border"
               } ${recruiting ? "bg-muted" : ""}`}
             >
               <span className={isToday ? "font-bold text-primary" : ""}>{day}</span>
+              {/* 휴대폰: 일정이 있으면 남색 점 */}
               <span
-                className={`mt-0.5 size-1.5 rounded-full ${hasEvent ? "bg-primary" : ""}`}
+                className={`mt-0.5 size-1.5 rounded-full md:hidden ${hasEvent ? "bg-primary" : ""}`}
               />
+              {/* 넓은 화면: 칸 안에 일정 제목 */}
+              {dayEvents.map((event) => (
+                <span
+                  key={event.id}
+                  className="type-sub mt-0.5 line-clamp-2 hidden font-medium text-primary md:[display:-webkit-box]"
+                >
+                  {event.title}
+                </span>
+              ))}
               {(isToday || hasEvent || recruiting) && (
                 <span className="sr-only">
                   {[isToday && "오늘", hasEvent && "일정 있음", recruiting && "모집 기간"]
@@ -144,7 +156,7 @@ export function MonthCalendar({
       </div>
 
       <ul className="type-sub mt-3 flex flex-wrap gap-x-4 gap-y-1 text-muted-foreground">
-        <li className="flex items-center gap-1.5">
+        <li className="flex items-center gap-1.5 md:hidden">
           <span className="size-1.5 rounded-full bg-primary" />
           일정
         </li>
