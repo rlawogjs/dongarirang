@@ -1,5 +1,6 @@
 // 월별 달력입니다. 모집 기간인 날에는 옅은 면 색을 칠합니다.
 // 일정이 있는 날은 휴대폰에서는 남색 점, 넓은 화면에서는 칸 안에 일정 제목을 보여 줍니다.
+// 토요일은 파랑, 일요일과 공휴일은 빨강이고, 공휴일은 날짜 아래에 이름이 나옵니다.
 "use client";
 
 import { ChevronLeft, ChevronRight } from "lucide-react";
@@ -8,6 +9,7 @@ import { startTransition, useEffect, useState } from "react";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { HOLIDAYS } from "@/data/holidays";
 import { formatPeriod, toDateKey } from "@/lib/format";
 import type { CalendarEvent } from "@/lib/types";
 
@@ -19,6 +21,16 @@ export type Recruitment = {
 };
 
 const WEEKDAYS = ["일", "월", "화", "수", "목", "금", "토"];
+
+/** 날짜("2027-02-07") → 공휴일 이름 */
+const HOLIDAY_NAMES = new Map(HOLIDAYS.map((holiday) => [holiday.date, holiday.name]));
+
+/** 요일 색: 일요일(0)은 빨강, 토요일(6)은 파랑, 평일은 색을 따로 주지 않음 */
+function weekdayColor(weekdayIndex: number) {
+  if (weekdayIndex === 0) return "text-holiday";
+  if (weekdayIndex === 6) return "text-saturday";
+  return "";
+}
 
 type View = { year: number; monthIndex: number; today: string };
 
@@ -36,6 +48,8 @@ export function MonthCalendar({
 }) {
   // 오늘 날짜는 브라우저에서 화면이 뜬 뒤에 알아냅니다.
   const [view, setView] = useState<View | null>(null);
+  // 눌러서 이름을 펼쳐 본 공휴일 날짜 (없으면 null)
+  const [openHoliday, setOpenHoliday] = useState<string | null>(null);
 
   useEffect(() => {
     const now = new Date();
@@ -58,6 +72,7 @@ export function MonthCalendar({
   const moveMonth = (step: number) => {
     const moved = new Date(year, monthIndex + step, 1);
     setView({ ...view, year: moved.getFullYear(), monthIndex: moved.getMonth() });
+    setOpenHoliday(null);
   };
 
   const daysInMonth = new Date(year, monthIndex + 1, 0).getDate();
@@ -106,8 +121,11 @@ export function MonthCalendar({
       </div>
 
       <div className="mt-4 grid grid-cols-7 gap-y-1 text-center">
-        {WEEKDAYS.map((weekday) => (
-          <div key={weekday} className="type-sub pb-1 text-muted-foreground">
+        {WEEKDAYS.map((weekday, weekdayIndex) => (
+          <div
+            key={weekday}
+            className={`type-sub pb-1 ${weekdayColor(weekdayIndex) || "text-muted-foreground"}`}
+          >
             {weekday}
           </div>
         ))}
@@ -121,15 +139,35 @@ export function MonthCalendar({
           const recruiting = monthRecruitments.some((r) =>
             isWithin(dateKey, r.start, r.end),
           );
+          const holidayName = HOLIDAY_NAMES.get(dateKey);
+          // 날짜 숫자 색: 공휴일이면 빨강이 우선(토요일이어도 빨강), 아니면 요일 색
+          const dayColor =
+            holidayName !== undefined
+              ? "text-holiday"
+              : weekdayColor(index % 7) || (isToday ? "text-primary" : "");
+          // 공휴일 칸은 누를 수 있는 버튼으로 만들어, 누르면 달력 아래에 전체 이름이 나옵니다.
+          const Cell = holidayName !== undefined ? "button" : "div";
 
           return (
-            <div
+            <Cell
               key={dateKey}
-              className={`mx-0.5 flex h-12 flex-col items-center justify-center rounded-lg border md:h-24 md:items-start md:justify-start md:overflow-hidden md:p-2 md:text-left ${
+              {...(holidayName !== undefined && {
+                type: "button" as const,
+                title: holidayName,
+                "aria-expanded": openHoliday === dateKey,
+                onClick: () => setOpenHoliday(openHoliday === dateKey ? null : dateKey),
+              })}
+              className={`mx-0.5 flex h-14 min-w-0 flex-col items-center justify-start rounded-lg border pt-1.5 md:h-28 md:items-start md:justify-start md:overflow-hidden md:p-2 md:text-left ${
                 isToday ? "border-primary" : "border-transparent md:border-border"
-              } ${recruiting ? "bg-muted" : ""}`}
+              } ${recruiting ? "bg-muted" : ""} ${holidayName !== undefined ? "cursor-pointer" : ""}`}
             >
-              <span className={isToday ? "font-bold text-primary" : ""}>{day}</span>
+              <span className={`${isToday ? "font-bold" : ""} ${dayColor}`}>{day}</span>
+              {/* 공휴일 이름: 휴대폰에서는 칸이 좁아 넘치면 말줄임(…), 넓은 화면에서는 두 줄까지 */}
+              {holidayName !== undefined && (
+                <span className="type-sub block w-full truncate px-0.5 leading-tight text-holiday md:line-clamp-2 md:px-0 md:whitespace-normal">
+                  {holidayName}
+                </span>
+              )}
               {/* 휴대폰: 일정이 있으면 남색 점 */}
               <span
                 className={`mt-0.5 size-1.5 rounded-full md:hidden ${hasEvent ? "bg-primary" : ""}`}
@@ -150,10 +188,21 @@ export function MonthCalendar({
                     .join(", ")}
                 </span>
               )}
-            </div>
+            </Cell>
           );
         })}
       </div>
+
+      {/* 공휴일 날짜를 누르면 전체 이름을 보여 줍니다. */}
+      {openHoliday !== null && (
+        <p role="status" className="mt-3 rounded-lg bg-muted px-3 py-2.5">
+          <span className="text-muted-foreground">
+            {Number(openHoliday.slice(5, 7))}월 {Number(openHoliday.slice(8, 10))}일 (
+            {WEEKDAYS[new Date(year, monthIndex, Number(openHoliday.slice(8, 10))).getDay()]}) ·{" "}
+          </span>
+          <span className="font-medium text-holiday">{HOLIDAY_NAMES.get(openHoliday)}</span>
+        </p>
+      )}
 
       <ul className="type-sub mt-3 flex flex-wrap gap-x-4 gap-y-1 text-muted-foreground">
         <li className="flex items-center gap-1.5 md:hidden">
@@ -167,6 +216,10 @@ export function MonthCalendar({
         <li className="flex items-center gap-1.5">
           <span className="size-3 rounded-sm border border-primary" />
           오늘
+        </li>
+        <li className="flex items-center gap-1.5">
+          <span className="font-medium text-holiday">빨간 날짜</span>
+          일요일·공휴일 (누르면 이름 전체 보기)
         </li>
       </ul>
 
