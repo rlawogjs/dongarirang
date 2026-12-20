@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useState } from "react";
 
+import { SearchWithChat } from "@/components/chat-entry";
 import { CLUB_LIST_CLASS, CLUB_LIST_ITEM_CLASS, ClubRow } from "@/components/club-row";
 import { SearchField } from "@/components/search-field";
 import { filterClubs, normalizeDivision } from "@/lib/filter";
@@ -48,16 +49,17 @@ function ClubBrowserView({
 
   return (
     <>
-      <form
-        role="search"
-        className="mt-4 md:max-w-[560px]"
-        onSubmit={(event) => {
-          event.preventDefault();
-          router.replace(buildHref(division, text), { scroll: false });
-        }}
-      >
-        <SearchField value={text} onChange={(event) => setText(event.target.value)} />
-      </form>
+      <SearchWithChat className="mt-4 md:max-w-[780px]">
+        <form
+          role="search"
+          onSubmit={(event) => {
+            event.preventDefault();
+            router.replace(buildHref(division, text), { scroll: false });
+          }}
+        >
+          <SearchField value={text} onChange={(event) => setText(event.target.value)} />
+        </form>
+      </SearchWithChat>
 
       {/* 휴대폰은 여러 줄, 넓은 화면은 한 줄 */}
       <ul className="mt-4 flex flex-wrap gap-2 md:flex-nowrap" aria-label="분과 선택">

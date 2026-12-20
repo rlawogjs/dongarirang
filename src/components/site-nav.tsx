@@ -1,11 +1,14 @@
 // 공통 메뉴입니다.
 // - 휴대폰(폭 768px 미만): 화면 맨 아래에 고정된 탭 4개
-// - 넓은 화면(폭 768px 이상): 맨 위 줄에 로고 + 메뉴 4개
+// - 넓은 화면(폭 768px 이상): 맨 위 줄에 로고 + 메뉴 4개 + "AI 도우미" 버튼
 "use client";
 
+import { MessageCircle } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Suspense } from "react";
+
+import { openChat } from "@/lib/chat/open";
 
 const MENU = [
   { href: "/", label: "홈" },
@@ -50,6 +53,17 @@ function Nav({ pathname }: { pathname: string | null }) {
                   </li>
                 );
               })}
+              {/* 검색창이 없는 화면(달력, 상세)에서도 도우미를 열 수 있게 하는 버튼 — 넓은 화면에만 있습니다. */}
+              <li>
+                <button
+                  type="button"
+                  onClick={() => openChat()}
+                  className="flex h-11 cursor-pointer items-center gap-1.5 px-3 font-medium text-primary"
+                >
+                  <MessageCircle aria-hidden className="size-4" />
+                  AI 도우미
+                </button>
+              </li>
             </ul>
           </nav>
         </div>

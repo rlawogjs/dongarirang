@@ -1,15 +1,16 @@
-// "동아리랑 도우미" 채팅입니다. 모든 화면 오른쪽 아래에 남색 원형 버튼으로 떠 있습니다.
-// - 휴대폰(폭 768px 미만): 누르면 화면 전체를 덮는 창
+// "동아리랑 도우미" 채팅 창입니다. 검색창 옆의 "AI 도우미에게 물어보기" 버튼이나 위쪽 메뉴의 "AI 도우미"를 누르면 열립니다.
+// - 휴대폰(폭 768px 미만): 화면 전체를 덮는 창
 // - 넓은 화면: 오른쪽 아래에 폭 400px, 높이 600px 창
 // 대화 내용은 이 화면(브라우저 메모리)에만 있고, 새로고침하면 사라집니다. 어디에도 저장하지 않습니다.
 "use client";
 
-import { ArrowUp, ChevronRight, MessageCircle, X } from "lucide-react";
+import { ArrowUp, ChevronRight, X } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { OPEN_CHAT_EVENT, type OpenChatDetail } from "@/lib/chat/open";
 import {
   MAX_MESSAGE_CHARS,
   MAX_USER_MESSAGES,
@@ -192,6 +193,21 @@ export function ChatWidget() {
     }
   };
 
+  // 다른 화면의 버튼이 보낸 "열어 주세요" 신호를 듣습니다. 질문이 함께 오면 열면서 바로 보냅니다.
+  const sendRef = useRef(send);
+  useEffect(() => {
+    sendRef.current = send; // 항상 최신 대화 상태로 보내기 위해 매번 갱신
+  });
+  useEffect(() => {
+    const onOpen = (event: Event) => {
+      setOpen(true);
+      const question = (event as CustomEvent<OpenChatDetail>).detail?.question;
+      if (question) void sendRef.current(question);
+    };
+    window.addEventListener(OPEN_CHAT_EVENT, onOpen);
+    return () => window.removeEventListener(OPEN_CHAT_EVENT, onOpen);
+  }, []);
+
   const reset = () => {
     abortRef.current?.abort();
     abortRef.current = null;
@@ -205,19 +221,8 @@ export function ChatWidget() {
     void send(input);
   };
 
-  if (!open) {
-    return (
-      <button
-        type="button"
-        onClick={() => setOpen(true)}
-        aria-label={`${TITLE} 열기`}
-        // 휴대폰에서는 하단 탭(높이 56px) 바로 위에 둡니다.
-        className="fixed right-4 bottom-[72px] z-20 flex size-14 cursor-pointer items-center justify-center rounded-full bg-primary text-primary-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring md:right-6 md:bottom-6"
-      >
-        <MessageCircle aria-hidden className="size-6" />
-      </button>
-    );
-  }
+  // 닫혀 있을 때는 아무것도 그리지 않습니다. (여는 버튼은 각 화면의 검색창 옆과 위쪽 메뉴에 있습니다)
+  if (!open) return null;
 
   return (
     <section

@@ -2,6 +2,7 @@
 import Form from "next/form";
 import Link from "next/link";
 
+import { ChatExamples, SearchWithChat } from "@/components/chat-entry";
 import { RandomClubs } from "@/components/random-clubs";
 import { SearchField } from "@/components/search-field";
 import { getClubs, getDivisionCounts } from "@/lib/data";
@@ -27,9 +28,13 @@ export default async function HomePage() {
           {counts.length}개 분과 {clubs.length}개 동아리를 분과별로 둘러보세요.
         </p>
         {/* 검색하면 /clubs?q=검색어 로 이동합니다. */}
-        <Form action="/clubs" role="search" className="mt-5 md:max-w-[560px]">
-          <SearchField />
-        </Form>
+        {/* 검색창 옆(휴대폰은 아래)에 도우미 버튼, 그 아래에 예시 질문 */}
+        <SearchWithChat className="mt-5 md:max-w-[780px]">
+          <Form action="/clubs" role="search">
+            <SearchField />
+          </Form>
+        </SearchWithChat>
+        <ChatExamples />
       </section>
 
       <section className="mt-8 md:mt-12">

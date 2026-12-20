@@ -4,6 +4,7 @@
 import { Check, ChevronDown } from "lucide-react";
 import { startTransition, useEffect, useState, type ReactNode } from "react";
 
+import { SearchWithChat } from "@/components/chat-entry";
 import {
   CLUB_LIST_CLASS,
   CLUB_LIST_ITEM_CLASS,
@@ -103,16 +104,18 @@ function SimilarClubSearch({ clubs }: { clubs: Club[] | null }) {
 
   return (
     <>
-      <form role="search" onSubmit={(event) => event.preventDefault()}>
-        <SearchField
-          value={text}
-          onChange={(event) => setText(event.target.value)}
-          placeholder="만들고 싶은 활동을 적어 보세요. 예: 밴드, 코딩"
-          aria-label="비슷한 동아리 검색"
-          // 안내 문구가 길어서, 휴대폰에서는 잘리지 않게 보조 설명 크기(13px)로 보여 줍니다.
-          className="pl-10 max-md:placeholder:text-[13px]"
-        />
-      </form>
+      <SearchWithChat>
+        <form role="search" onSubmit={(event) => event.preventDefault()}>
+          <SearchField
+            value={text}
+            onChange={(event) => setText(event.target.value)}
+            placeholder="만들고 싶은 활동을 적어 보세요. 예: 밴드, 코딩"
+            aria-label="비슷한 동아리 검색"
+            // 안내 문구가 길어서, 휴대폰에서는 잘리지 않게 보조 설명 크기(13px)로 보여 줍니다.
+            className="pl-10 max-md:placeholder:text-[13px]"
+          />
+        </form>
+      </SearchWithChat>
 
       {query !== "" && (
         <div className="mt-4" aria-live="polite">

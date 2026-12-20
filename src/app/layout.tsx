@@ -35,7 +35,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <div className="mx-auto w-full max-w-[480px] px-5 pb-20 md:max-w-[1104px] md:px-8 md:pb-16">
           {children}
         </div>
-        {/* 모든 화면 오른쪽 아래에 떠 있는 "동아리랑 도우미" 채팅 버튼 */}
+        {/* "동아리랑 도우미" 채팅 창 — 평소에는 안 보이고, 각 화면의 도우미 버튼을 누르면 열립니다. */}
         <ChatWidget />
       </body>
     </html>
