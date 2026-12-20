@@ -34,7 +34,7 @@ function Nav({ pathname }: { pathname: string | null }) {
       {/* 넓은 화면: 위쪽 메뉴 (md 미만에서는 숨김) */}
       <header className="hidden border-b border-border md:block">
         <div className="mx-auto flex h-16 w-full max-w-[1104px] items-center justify-between px-8">
-          <Link href="/" className="type-section flex h-11 items-center text-primary">
+          <Link href="/" className="type-section flex h-11 items-center font-black text-primary">
             동아리랑
           </Link>
           <nav aria-label="주 메뉴">

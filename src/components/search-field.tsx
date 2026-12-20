@@ -18,8 +18,9 @@ export function SearchField(props: ComponentProps<"input">) {
         aria-label="동아리 검색"
         enterKeyHint="search"
         autoComplete="off"
-        className="pl-10"
         {...props}
+        // 검색창은 테두리를 2px, 기본 글자색으로 또렷하게 합니다.
+        className={`border-2 border-foreground pl-10 ${props.className ?? ""}`}
       />
     </div>
   );

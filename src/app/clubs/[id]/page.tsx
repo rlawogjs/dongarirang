@@ -4,9 +4,11 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense, type ReactNode } from "react";
 
+import { DivisionPill } from "@/components/club-row";
 import { Badge } from "@/components/ui/badge";
 import { formatPeriod, instagramUrl } from "@/lib/format";
 import { getClubById, getClubs } from "@/lib/data";
+import { divisionColor } from "@/lib/division-colors";
 import { EMPTY_TEXT } from "@/lib/types";
 
 // 지금 있는 동아리의 상세 화면을 미리 만들어 두어 빠르게 열리게 합니다.
@@ -67,8 +69,15 @@ async function ClubDetail({ params }: { params: Promise<{ id: string }> }) {
 
   return (
     <>
+      {/* 화면 맨 위(넓은 화면에서는 위쪽 메뉴 바로 아래)에 화면 폭 전체로 깔리는 분과 옅은 색 띠 */}
+      <div
+        aria-hidden
+        className={`absolute inset-x-0 top-0 h-2 md:top-[65px] ${divisionColor(club.division).band}`}
+      />
+
       <header className="border-b border-border pb-5">
-        <div className="flex items-center gap-2">
+        <DivisionPill division={club.division} />
+        <div className="mt-2 flex items-center gap-2">
           <h1 className="type-title">{club.name}</h1>
           {club.clubType === "준동아리" && <Badge>준동아리</Badge>}
         </div>

@@ -1,4 +1,4 @@
-// shadcn/ui 입력창을 디자인 규칙(높이 44px, 모서리 8px, 테두리 #C9D0DB)에 맞춘 것입니다.
+// shadcn/ui 입력창을 디자인 규칙(높이 44px, 모서리 12px, 테두리 #C9D0DB)에 맞춘 것입니다.
 import * as React from "react"
 import { Input as InputPrimitive } from "@base-ui/react/input"
 import { cn } from "cn"

@@ -16,7 +16,13 @@ export const TEXT_DAILY_LIMIT = "오늘은 도우미를 더 사용할 수 없어
 export type ChatTurn = { role: "user" | "assistant"; content: string };
 
 /** 답변 아래에 "누르면 상세 화면으로 가는 줄"로 보여 줄 동아리 */
-export type ChatClub = { id: string; name: string; division: string; activity: string };
+export type ChatClub = {
+  id: string;
+  name: string;
+  division: string;
+  activity: string;
+  clubType: string;
+};
 
 /**
  * 서버가 답변을 조금씩 흘려보낼 때 쓰는 한 줄의 모양입니다. (한 줄에 하나씩, JSON)

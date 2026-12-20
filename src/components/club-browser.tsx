@@ -6,8 +6,9 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useState } from "react";
 
 import { SearchWithChat } from "@/components/chat-entry";
-import { CLUB_LIST_CLASS, CLUB_LIST_ITEM_CLASS, ClubRow } from "@/components/club-row";
+import { CLUB_LIST_CLASS, ClubRow } from "@/components/club-row";
 import { SearchField } from "@/components/search-field";
+import { divisionColor } from "@/lib/division-colors";
 import { filterClubs, normalizeDivision } from "@/lib/filter";
 import { ALL_DIVISIONS, DIVISIONS, type Club, type Division } from "@/lib/types";
 
@@ -65,6 +66,15 @@ function ClubBrowserView({
       <ul className="mt-4 flex flex-wrap gap-2 md:flex-nowrap" aria-label="분과 선택">
         {CHOICES.map((choice) => {
           const selected = choice === division;
+          // "전체"는 남색 기준, 분과 버튼은 그 분과의 색 (선택되면 진한 바탕 + 흰 글자)
+          const color =
+            choice === ALL_DIVISIONS
+              ? selected
+                ? "bg-primary text-primary-foreground"
+                : "bg-muted text-foreground"
+              : selected
+                ? divisionColor(choice).solid
+                : divisionColor(choice).soft;
           return (
             <li key={choice}>
               <Link
@@ -72,11 +82,7 @@ function ClubBrowserView({
                 replace
                 scroll={false}
                 aria-current={selected ? "true" : undefined}
-                className={`flex h-11 items-center rounded-lg px-3.5 font-medium whitespace-nowrap ${
-                  selected
-                    ? "bg-primary text-primary-foreground"
-                    : "bg-muted text-foreground"
-                }`}
+                className={`flex h-11 items-center rounded-lg px-3.5 font-bold whitespace-nowrap ${color}`}
               >
                 {choice}
               </Link>
@@ -93,7 +99,7 @@ function ClubBrowserView({
       {results.length > 0 ? (
         <ul className={`mt-2 ${CLUB_LIST_CLASS}`}>
           {results.map((club) => (
-            <li key={club.id} className={CLUB_LIST_ITEM_CLASS}>
+            <li key={club.id}>
               <ClubRow club={club} />
             </li>
           ))}

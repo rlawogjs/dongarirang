@@ -1,4 +1,5 @@
-// 월별 달력입니다. 모집 기간인 날에는 옅은 면 색을 칠합니다.
+// 월별 달력입니다. 모집 기간인 날에는 그 동아리 분과의 옅은 색을 칠합니다.
+// (같은 날 여러 분과가 모집 중이면 옅은 면 색으로 칠합니다.)
 // 일정이 있는 날은 휴대폰에서는 남색 점, 넓은 화면에서는 칸 안에 일정 제목을 보여 줍니다.
 // 토요일은 파랑, 일요일과 공휴일은 빨강이고, 공휴일은 날짜 아래에 이름이 나옵니다.
 "use client";
@@ -7,15 +8,18 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import Link from "next/link";
 import { startTransition, useEffect, useState } from "react";
 
+import { DivisionPill } from "@/components/club-row";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { HOLIDAYS } from "@/data/holidays";
+import { divisionColor } from "@/lib/division-colors";
 import { formatPeriod, toDateKey } from "@/lib/format";
 import type { CalendarEvent } from "@/lib/types";
 
 export type Recruitment = {
   clubId: string;
   clubName: string;
+  division: string;
   start: string | null;
   end: string | null;
 };
@@ -136,9 +140,22 @@ export function MonthCalendar({
           const isToday = dateKey === today;
           const dayEvents = eventsOn(dateKey);
           const hasEvent = dayEvents.length > 0;
-          const recruiting = monthRecruitments.some((r) =>
-            isWithin(dateKey, r.start, r.end),
-          );
+          // 이 날 모집 중인 동아리들의 분과 (겹치는 것은 한 번만)
+          const recruitingDivisions = [
+            ...new Set(
+              monthRecruitments
+                .filter((r) => isWithin(dateKey, r.start, r.end))
+                .map((r) => r.division),
+            ),
+          ];
+          const recruiting = recruitingDivisions.length > 0;
+          // 한 분과만 모집 중이면 그 분과의 옅은 색, 여러 분과면 옅은 면 색
+          const recruitColor =
+            recruitingDivisions.length === 1
+              ? divisionColor(recruitingDivisions[0]).band
+              : recruiting
+                ? "bg-muted"
+                : "";
           const holidayName = HOLIDAY_NAMES.get(dateKey);
           // 날짜 숫자 색: 공휴일이면 빨강이 우선(토요일이어도 빨강), 아니면 요일 색
           const dayColor =
@@ -159,7 +176,7 @@ export function MonthCalendar({
               })}
               className={`mx-0.5 flex h-14 min-w-0 flex-col items-center justify-start rounded-lg border pt-1.5 md:h-28 md:items-start md:justify-start md:overflow-hidden md:p-2 md:text-left ${
                 isToday ? "border-primary" : "border-transparent md:border-border"
-              } ${recruiting ? "bg-muted" : ""} ${holidayName !== undefined ? "cursor-pointer" : ""}`}
+              } ${recruitColor} ${holidayName !== undefined ? "cursor-pointer" : ""}`}
             >
               <span className={`${isToday ? "font-bold" : ""} ${dayColor}`}>{day}</span>
               {/* 공휴일 이름: 휴대폰에서는 칸이 좁아 넘치면 말줄임(…), 넓은 화면에서는 두 줄까지 */}
@@ -211,7 +228,7 @@ export function MonthCalendar({
         </li>
         <li className="flex items-center gap-1.5">
           <span className="size-3 rounded-sm bg-muted" />
-          모집 기간
+          모집 기간 (분과 색으로 표시)
         </li>
         <li className="flex items-center gap-1.5">
           <span className="size-3 rounded-sm border border-primary" />
@@ -264,14 +281,19 @@ export function MonthCalendar({
           <ul className="mt-3 divide-y divide-border border-y border-border">
             {monthRecruitments.map((r) => (
               <li key={r.clubId}>
-                <Link
-                  href={`/clubs/${r.clubId}`}
-                  className="flex min-h-16 flex-col justify-center py-3"
-                >
-                  <span className="type-name">{r.clubName}</span>
-                  <span className="type-sub text-muted-foreground">
-                    {formatPeriod(r.start, r.end)}
+                <Link href={`/clubs/${r.clubId}`} className="flex min-h-16 items-center gap-3 py-3">
+                  {/* 그 동아리 분과의 진한 색 막대 */}
+                  <span
+                    aria-hidden
+                    className={`h-10 w-2 shrink-0 rounded-sm ${divisionColor(r.division).bar}`}
+                  />
+                  <span className="flex min-w-0 flex-1 flex-col">
+                    <span className="type-name">{r.clubName}</span>
+                    <span className="type-sub text-muted-foreground">
+                      {formatPeriod(r.start, r.end)}
+                    </span>
                   </span>
+                  <DivisionPill division={r.division} />
                 </Link>
               </li>
             ))}

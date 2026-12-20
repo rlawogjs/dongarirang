@@ -104,6 +104,7 @@ function pickClubs(ids: unknown[], clubs: Club[]): ChatClub[] {
         name: club.name,
         division: club.division,
         activity: club.activity,
+        clubType: club.clubType,
       });
     }
     if (picked.length === MAX_CLUBS) break;

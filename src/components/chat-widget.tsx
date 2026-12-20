@@ -4,10 +4,10 @@
 // 대화 내용은 이 화면(브라우저 메모리)에만 있고, 새로고침하면 사라집니다. 어디에도 저장하지 않습니다.
 "use client";
 
-import { ArrowUp, ChevronRight, X } from "lucide-react";
-import Link from "next/link";
+import { ArrowUp, X } from "lucide-react";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 
+import { ClubRow } from "@/components/club-row";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { OPEN_CHAT_EVENT, type OpenChatDetail } from "@/lib/chat/open";
@@ -285,9 +285,9 @@ export function ChatWidget() {
                 {bubble.text}
               </p>
             ) : (
-              <div key={index} className="max-w-[85%] space-y-2">
+              <div key={index} className="space-y-2">
                 <p
-                  className={`w-fit rounded-lg bg-muted px-3 py-2 break-words whitespace-pre-wrap ${
+                  className={`w-fit max-w-[85%] rounded-lg bg-muted px-3 py-2 break-words whitespace-pre-wrap ${
                     bubble.text === "" ? "text-muted-foreground" : ""
                   }`}
                 >
@@ -295,28 +295,16 @@ export function ChatWidget() {
                 </p>
 
                 {bubble.clubs && bubble.clubs.length > 0 && (
-                  <ul className="divide-y divide-border border-y border-border">
+                  <ul className="grid gap-2">
                     {bubble.clubs.map((club) => (
                       <li key={club.id}>
-                        <Link
-                          href={`/clubs/${club.id}`}
+                        <ClubRow
+                          club={club}
                           // 휴대폰에서는 창이 화면을 덮고 있으므로, 상세 화면이 보이게 창을 닫습니다.
                           onClick={() => {
                             if (isPhone()) setOpen(false);
                           }}
-                          className="flex min-h-14 items-center justify-between gap-2 py-2"
-                        >
-                          <span className="min-w-0">
-                            <span className="type-name block">{club.name}</span>
-                            <span className="type-sub block text-muted-foreground">
-                              {club.division} · {club.activity}
-                            </span>
-                          </span>
-                          <ChevronRight
-                            aria-hidden
-                            className="size-5 shrink-0 text-muted-foreground"
-                          />
-                        </Link>
+                        />
                       </li>
                     ))}
                   </ul>

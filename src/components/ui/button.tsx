@@ -1,4 +1,4 @@
-// shadcn/ui 버튼을 디자인 규칙(높이 44px, 모서리 8px, 그림자 없음)에 맞춘 것입니다.
+// shadcn/ui 버튼을 디자인 규칙(높이 44px, 모서리 12px, 그림자 없음)에 맞춘 것입니다.
 import { Button as ButtonPrimitive } from "@base-ui/react/button"
 import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "cn"

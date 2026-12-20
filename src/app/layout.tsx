@@ -10,7 +10,7 @@ import "./globals.css";
 
 const notoSansKr = Noto_Sans_KR({
   variable: "--font-noto-sans-kr",
-  weight: ["400", "500", "700"],
+  weight: ["400", "500", "700", "900"], // 900은 로고·홈 큰 제목·분과 타일 숫자에 씁니다
   subsets: ["latin"],
   display: "swap",
 });

@@ -5,11 +5,7 @@ import { Check, ChevronDown } from "lucide-react";
 import { startTransition, useEffect, useState, type ReactNode } from "react";
 
 import { SearchWithChat } from "@/components/chat-entry";
-import {
-  CLUB_LIST_CLASS,
-  CLUB_LIST_ITEM_CLASS,
-  ClubRow,
-} from "@/components/club-row";
+import { CLUB_LIST_CLASS, ClubRow } from "@/components/club-row";
 import { SearchField } from "@/components/search-field";
 // 가이드 문구는 src/data/guide.ts 한 곳에 모여 있습니다. (도우미도 같은 문구를 읽습니다)
 import {
@@ -126,8 +122,8 @@ function SimilarClubSearch({ clubs }: { clubs: Club[] | null }) {
               </p>
               <ul className={`mt-2 ${CLUB_LIST_CLASS}`}>
                 {results.map((club) => (
-                  <li key={club.id} className={CLUB_LIST_ITEM_CLASS}>
-                    <ClubRow club={club} showDivision />
+                  <li key={club.id}>
+                    <ClubRow club={club} />
                   </li>
                 ))}
               </ul>

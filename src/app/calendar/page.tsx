@@ -15,6 +15,7 @@ export default async function CalendarPage() {
     .map((club) => ({
       clubId: club.id,
       clubName: club.name,
+      division: club.division, // 모집 기간을 그 동아리 분과의 색으로 표시하는 데 씁니다
       start: club.recruitStart,
       end: club.recruitEnd,
     }));

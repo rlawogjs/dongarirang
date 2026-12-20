@@ -6,6 +6,7 @@ import { ChatExamples, SearchWithChat } from "@/components/chat-entry";
 import { RandomClubs } from "@/components/random-clubs";
 import { SearchField } from "@/components/search-field";
 import { getClubs, getDivisionCounts } from "@/lib/data";
+import { divisionColor } from "@/lib/division-colors";
 
 export default async function HomePage() {
   const [clubs, counts] = await Promise.all([getClubs(), getDivisionCounts()]);
@@ -14,18 +15,20 @@ export default async function HomePage() {
     <main>
       {/* 휴대폰 전용 머리줄 — 넓은 화면에서는 위쪽 메뉴에 로고가 있어서 숨깁니다. */}
       <header className="flex h-14 items-center justify-between md:hidden">
-        <span className="type-section text-primary">동아리랑</span>
+        <span className="type-section font-black text-primary">동아리랑</span>
         <span className="type-sub text-muted-foreground">글로벌캠퍼스</span>
       </header>
 
       <section className="pt-4 md:pt-12">
         <h1 className="type-hero">
-          나에게 맞는 동아리,
+          나에게 맞는{" "}
+          {/* "동아리" 글자 뒤에만 노란 형광펜 바탕 */}
+          <span className="bg-highlight">동아리</span>,
           <br />
           한눈에 찾기
         </h1>
         <p className="mt-2 text-muted-foreground">
-          {counts.length}개 분과 {clubs.length}개 동아리를 분과별로 둘러보세요.
+          {counts.length}개 분과 {clubs.length}개 동아리가 기다리고 있어요.
         </p>
         {/* 검색하면 /clubs?q=검색어 로 이동합니다. */}
         {/* 검색창 옆(휴대폰은 아래)에 도우미 버튼, 그 아래에 예시 질문 */}
@@ -44,10 +47,11 @@ export default async function HomePage() {
             <li key={division}>
               <Link
                 href={`/clubs?division=${encodeURIComponent(division)}`}
-                className="flex h-12 items-center justify-between gap-2 rounded-lg bg-muted px-3 md:px-4"
+                // 분과마다 그 분과의 옅은 바탕 + 진한 글자
+                className={`flex h-[68px] items-center justify-between gap-2 rounded-lg px-3 md:px-4 ${divisionColor(division).soft}`}
               >
-                <span className="font-medium">{division}</span>
-                <span className="font-bold text-primary">{count}</span>
+                <span className="text-[14px] leading-tight font-bold">{division}</span>
+                <span className="text-[24px] leading-none font-black">{count}</span>
               </Link>
             </li>
           ))}
@@ -64,7 +68,7 @@ export default async function HomePage() {
             전체 보기
           </Link>
         </div>
-        <div className="mt-1">
+        <div className="mt-2">
           <RandomClubs clubs={clubs} />
         </div>
       </section>
