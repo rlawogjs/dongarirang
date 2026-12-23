@@ -3,41 +3,40 @@
 @import "shadcn/tailwind.css";
 
 /* ==========================================================================
-   시안 C — 다크 (어두운 배경, 은은한 그라데이션과 빛)
+   시안 C-3 — 라이트 (C안의 모양을 밝은 라벤더 바탕으로)
    디자인 값 모음 — 색을 바꾸고 싶으면 여기 한 군데만 고치면 됩니다.
    ========================================================================== */
 :root {
-  color-scheme: dark; /* 스크롤 막대·입력창도 어두운 모양으로 */
   /* 색 */
-  --color-bg: #0a0c14; /* 바탕 */
-  --color-text: #eceff7; /* 기본 글자 */
-  --color-text-sub: #98a1b5; /* 보조 글자 */
-  --color-navy: #8b9bff; /* 강조색 */
-  --color-on-navy: #0a0c14; /* 강조색 위의 글자 */
-  --color-surface: #171c2e; /* 옅은 면 */
-  --color-card-bg: #121625; /* 카드 바탕 */
-  --color-divider: #232a40; /* 구분선 */
-  --color-input-border: #343c57; /* 입력창 테두리 */
-  --color-sat: #7aa2ff; /* 달력 토요일 */
-  --color-sun: #ff7a7a; /* 달력 일요일·공휴일 */
+  --color-bg: #f4f5fb; /* 바탕 */
+  --color-text: #171a2b; /* 기본 글자 */
+  --color-text-sub: #5a6079; /* 보조 글자 */
+  --color-navy: #4f5bd5; /* 강조색 */
+  --color-on-navy: #ffffff; /* 강조색 위의 글자 */
+  --color-surface: #e9ebf7; /* 옅은 면 */
+  --color-card-bg: #ffffff; /* 카드 바탕 */
+  --color-divider: #d9dcee; /* 구분선 */
+  --color-input-border: #b9bedb; /* 입력창 테두리 */
+  --color-sat: #2563eb; /* 달력 토요일 */
+  --color-sun: #c81e1e; /* 달력 일요일·공휴일 */
 
-  --color-highlight: #b48bff; /* 홈 큰 제목 "동아리" 강조 */
-  --color-tint-bg: #0e1120; /* 각 화면 맨 위 영역의 바탕 */
+  --color-highlight: #8b4fd9; /* 홈 큰 제목 "동아리" 강조 */
+  --color-tint-bg: #e6e8fa; /* 각 화면 맨 위 영역의 바탕 */
 
   /* 분과 색 — 분과마다 바탕색(-soft)과 글자색 한 쌍 */
-  --div-individual-soft: #14233f; /* 개인스포츠레저 */
-  --div-individual: #8db4ff;
-  --div-team-soft: #11291d; /* 팀스포츠레저 */
-  --div-team: #6fd69a;
-  --div-performance-soft: #221a3f; /* 공연예술 */
-  --div-performance: #b79cff;
-  --div-creative-soft: #33162a; /* 창작예술 */
-  --div-creative: #ff8fb6;
-  --div-service-soft: #2e2410; /* 종교봉사 */
-  --div-service: #f2c261;
-  --div-academic-soft: #0f2a2c; /* 학술응용 */
-  --div-academic: #5fd3d6;
-  --div-on: #0a0c14; /* 분과 진한 색 바탕 위의 글자 (선택된 분과 버튼) */
+  --div-individual-soft: #e3eeff; /* 개인스포츠레저 */
+  --div-individual: #1b4fb8;
+  --div-team-soft: #ddf5e6; /* 팀스포츠레저 */
+  --div-team: #12703c;
+  --div-performance-soft: #eee5ff; /* 공연예술 */
+  --div-performance: #5b2bb5;
+  --div-creative-soft: #ffe3ee; /* 창작예술 */
+  --div-creative: #b01e5a;
+  --div-service-soft: #fff0cc; /* 종교봉사 */
+  --div-service: #7a4f00;
+  --div-academic-soft: #d9f4f4; /* 학술응용 */
+  --div-academic: #0b6a6e;
+  --div-on: #ffffff; /* 분과 진한 색 바탕 위의 글자 (선택된 분과 버튼) */
 
   /* 모서리 */
   --radius: 14px; /* 버튼·입력창·카드 */
@@ -134,8 +133,8 @@
    어두운 면 위에 얇은 선, 강조할 곳에만 은은한 빛을 씁니다. */
 @utility ui-top {
   background:
-    radial-gradient(70% 120% at 15% 115%, rgba(139, 155, 255, 0.22), transparent 62%),
-    radial-gradient(55% 110% at 88% 125%, rgba(180, 139, 255, 0.18), transparent 60%),
+    radial-gradient(70% 120% at 15% 115%, rgba(79, 91, 213, 0.22), transparent 62%),
+    radial-gradient(55% 110% at 88% 125%, rgba(139, 79, 217, 0.18), transparent 60%),
     var(--color-tint-bg);
   border-bottom: 1px solid var(--border); border-radius: 0 0 28px 28px; padding-bottom: 28px;
   @variant md { padding-bottom: 44px; }
@@ -147,12 +146,12 @@
 }
 @utility ui-menu { transition: color 150ms ease-out; &:hover { color: var(--foreground); } }
 @utility ui-tabbar {
-  background: rgba(10, 12, 20, 0.86); backdrop-filter: blur(12px); border-top: 1px solid var(--border);
+  background: rgba(244, 245, 251, 0.88); backdrop-filter: blur(12px); border-top: 1px solid var(--border);
 }
 @utility ui-mark {
   color: transparent; background: linear-gradient(90deg, var(--primary), var(--color-highlight));
   background-clip: text; -webkit-background-clip: text;
-  filter: drop-shadow(0 0 14px rgba(139, 155, 255, 0.45));
+  filter: drop-shadow(0 0 14px rgba(79, 91, 213, 0.45));
 }
 @utility ui-hero { padding-top: 16px; @variant md { padding-top: 48px; } }
 @utility ui-section { margin-top: 40px; @variant md { margin-top: 56px; } }
@@ -170,28 +169,28 @@
 @utility ui-card {
   background: var(--card); padding: 12px; border: 1px solid var(--border); border-radius: var(--radius);
   transition: box-shadow 200ms ease-out, border-color 200ms ease-out;
-  &:hover { border-color: var(--primary); box-shadow: 0 8px 28px rgba(139, 155, 255, 0.18); }
+  &:hover { border-color: var(--primary); box-shadow: 0 8px 28px rgba(79, 91, 213, 0.18); }
 }
 @utility ui-bar { width: 4px; height: 36px; border-radius: 999px; }
 @utility ui-pill { border-radius: 999px; }
 @utility ui-cta {
   background: linear-gradient(135deg, var(--primary), var(--color-highlight)); color: var(--primary-foreground);
-  border-radius: var(--radius); box-shadow: 0 0 24px rgba(139, 155, 255, 0.35);
+  border-radius: var(--radius); box-shadow: 0 0 24px rgba(79, 91, 213, 0.35);
   transition: box-shadow 200ms ease-out, filter 200ms ease-out;
-  &:hover { filter: brightness(1.08); box-shadow: 0 0 36px rgba(139, 155, 255, 0.5); }
+  &:hover { filter: brightness(1.08); box-shadow: 0 0 36px rgba(79, 91, 213, 0.5); }
 }
 @utility ui-chip {
-  background: rgba(255, 255, 255, 0.06); border: 1px solid var(--border); border-radius: var(--radius);
+  background: #ffffff; border: 1px solid var(--border); border-radius: var(--radius);
   transition: border-color 150ms ease-out;
   &:hover { border-color: var(--primary); }
 }
 @utility ui-filter { border-radius: 999px; }
 @utility ui-search {
   border: 1px solid var(--input) !important;
-  &:focus-visible { box-shadow: 0 0 0 3px rgba(139, 155, 255, 0.25); }
+  &:focus-visible { box-shadow: 0 0 0 3px rgba(79, 91, 213, 0.25); }
 }
 @utility ui-dialog {
-  @variant md { box-shadow: 0 24px 64px rgba(0, 0, 0, 0.6), 0 0 40px rgba(139, 155, 255, 0.12); }
+  @variant md { box-shadow: 0 24px 64px rgba(23, 26, 43, 0.18), 0 0 40px rgba(79, 91, 213, 0.12); }
 }
 
 @layer base {
