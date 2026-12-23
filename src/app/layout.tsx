@@ -1,16 +1,17 @@
 // 모든 화면을 감싸는 공통 틀입니다.
 // 글꼴을 불러오고 메뉴를 붙입니다. 내용을 가운데로 맞추는 일은 각 화면의 틀(page-frame.tsx)이 합니다.
 import type { Metadata, Viewport } from "next";
-import { Noto_Sans_KR } from "next/font/google";
+import { Gothic_A1 } from "next/font/google";
 
 import { ChatWidget } from "@/components/chat-widget";
 import { SiteNav } from "@/components/site-nav";
 
 import "./globals.css";
 
-const notoSansKr = Noto_Sans_KR({
-  variable: "--font-noto-sans-kr",
-  weight: ["400", "500", "700", "900"], // 900은 로고·홈 큰 제목·분과 타일 숫자에 씁니다
+// 시안 C 글꼴: Gothic A1 (또렷하고 현대적인 고딕)
+const bodyFont = Gothic_A1({
+  variable: "--font-body",
+  weight: ["400", "500", "700", "800"],
   subsets: ["latin"],
   display: "swap",
 });
@@ -27,7 +28,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="ko" className={`${notoSansKr.variable} h-full antialiased`}>
+    <html lang="ko" className={`${bodyFont.variable} h-full antialiased`}>
       <body className="min-h-full">
         <SiteNav />
         {/* 휴대폰: 아래 고정 탭에 가려지지 않게 아래를 비움(pb-20) */}

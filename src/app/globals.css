@@ -3,53 +3,57 @@
 @import "shadcn/tailwind.css";
 
 /* ==========================================================================
+   시안 C — 다크 (어두운 배경, 은은한 그라데이션과 빛)
    디자인 값 모음 — 색을 바꾸고 싶으면 여기 한 군데만 고치면 됩니다.
    ========================================================================== */
 :root {
+  color-scheme: dark; /* 스크롤 막대·입력창도 어두운 모양으로 */
   /* 색 */
-  --color-bg: #ffffff; /* 바탕 */
-  --color-text: #14181f; /* 기본 글자 */
-  --color-text-sub: #5b6472; /* 보조 글자 */
-  --color-navy: #1d3a8a; /* 강조색(남색) */
-  --color-surface: #f3f5f9; /* 옅은 면 */
-  --color-divider: #e1e5ec; /* 구분선 */
-  --color-input-border: #c9d0db; /* 입력창 테두리 */
-  --color-sat: #2563eb; /* 달력 토요일(파랑) */
-  --color-sun: #dc2626; /* 달력 일요일·공휴일(빨강) */
+  --color-bg: #0a0c14; /* 바탕 */
+  --color-text: #eceff7; /* 기본 글자 */
+  --color-text-sub: #98a1b5; /* 보조 글자 */
+  --color-navy: #8b9bff; /* 강조색 */
+  --color-on-navy: #0a0c14; /* 강조색 위의 글자 */
+  --color-surface: #171c2e; /* 옅은 면 */
+  --color-card-bg: #121625; /* 카드 바탕 */
+  --color-divider: #232a40; /* 구분선 */
+  --color-input-border: #343c57; /* 입력창 테두리 */
+  --color-sat: #7aa2ff; /* 달력 토요일 */
+  --color-sun: #ff7a7a; /* 달력 일요일·공휴일 */
 
-  --color-highlight: #ffe27a; /* 홈 큰 제목의 형광펜 바탕 */
-  --color-tint-bg: #e8eefb; /* 각 화면 맨 위의 옅은 남색 면 */
+  --color-highlight: #b48bff; /* 홈 큰 제목 "동아리" 강조 */
+  --color-tint-bg: #0e1120; /* 각 화면 맨 위 영역의 바탕 */
 
-  /* 분과 색 — 분과마다 옅은 바탕색(-soft)과 진한 글자색 한 쌍 */
-  --div-individual-soft: #e3eeff; /* 개인스포츠레저 */
-  --div-individual: #1b4fb8;
-  --div-team-soft: #ddf5e6; /* 팀스포츠레저 */
-  --div-team: #12703c;
-  --div-performance-soft: #eee5ff; /* 공연예술 */
-  --div-performance: #5b2bb5;
-  --div-creative-soft: #ffe3ee; /* 창작예술 */
-  --div-creative: #b01e5a;
-  --div-service-soft: #fff0cc; /* 종교봉사 */
-  --div-service: #7a4f00;
-  --div-academic-soft: #d9f4f4; /* 학술응용 */
-  --div-academic: #0b6a6e;
+  /* 분과 색 — 분과마다 바탕색(-soft)과 글자색 한 쌍 */
+  --div-individual-soft: #14233f; /* 개인스포츠레저 */
+  --div-individual: #8db4ff;
+  --div-team-soft: #11291d; /* 팀스포츠레저 */
+  --div-team: #6fd69a;
+  --div-performance-soft: #221a3f; /* 공연예술 */
+  --div-performance: #b79cff;
+  --div-creative-soft: #33162a; /* 창작예술 */
+  --div-creative: #ff8fb6;
+  --div-service-soft: #2e2410; /* 종교봉사 */
+  --div-service: #f2c261;
+  --div-academic-soft: #0f2a2c; /* 학술응용 */
+  --div-academic: #5fd3d6;
+  --div-on: #0a0c14; /* 분과 진한 색 바탕 위의 글자 (선택된 분과 버튼) */
 
   /* 모서리 */
-  --radius: 12px; /* 버튼·입력창·카드 */
-  --radius-badge: 4px; /* 작은 표시(배지) */
+  --radius: 14px; /* 버튼·입력창·카드 */
+  --radius-badge: 6px; /* 작은 표시(배지) */
 
   /* ------------------------------------------------------------------------
      아래는 shadcn/ui 부품이 쓰는 이름에 위의 색을 연결한 것입니다.
-     (직접 고칠 필요 없음 — 위 값만 바꾸면 따라옵니다.)
      ------------------------------------------------------------------------ */
   --background: var(--color-bg);
   --foreground: var(--color-text);
-  --card: var(--color-bg);
+  --card: var(--color-card-bg);
   --card-foreground: var(--color-text);
-  --popover: var(--color-bg);
+  --popover: var(--color-card-bg);
   --popover-foreground: var(--color-text);
   --primary: var(--color-navy);
-  --primary-foreground: var(--color-bg);
+  --primary-foreground: var(--color-on-navy);
   --secondary: var(--color-surface);
   --secondary-foreground: var(--color-text);
   --muted: var(--color-surface);
@@ -64,7 +68,7 @@
 /* Tailwind에서 bg-primary, text-muted-foreground 같은 이름으로 쓸 수 있게 연결 */
 @theme inline {
   --font-sans:
-    var(--font-noto-sans-kr), "Apple SD Gothic Neo", "Malgun Gothic", system-ui,
+    var(--font-body), "Apple SD Gothic Neo", "Malgun Gothic", system-ui,
     sans-serif;
   --font-heading: var(--font-sans);
 
@@ -87,10 +91,9 @@
   --color-ring: var(--ring);
   --color-saturday: var(--color-sat); /* text-saturday */
   --color-holiday: var(--color-sun); /* text-holiday */
-  --color-highlight: var(--color-highlight); /* bg-highlight */
+  --color-tint: var(--color-tint-bg);
 
-  /* 분과 색: bg-div-team-soft, text-div-team 같은 이름으로 씁니다.
-     (화면에서는 직접 쓰지 말고 src/lib/division-colors.ts의 divisionColor()로 꺼내 씁니다.) */
+  /* 분과 색: 화면에서는 src/lib/division-colors.ts의 divisionColor()로 꺼내 씁니다. */
   --color-div-individual-soft: var(--div-individual-soft);
   --color-div-individual: var(--div-individual);
   --color-div-team-soft: var(--div-team-soft);
@@ -99,13 +102,12 @@
   --color-div-performance: var(--div-performance);
   --color-div-creative-soft: var(--div-creative-soft);
   --color-div-creative: var(--div-creative);
-  --color-tint: var(--color-tint-bg);
   --color-div-service-soft: var(--div-service-soft);
   --color-div-service: var(--div-service);
   --color-div-academic-soft: var(--div-academic-soft);
   --color-div-academic: var(--div-academic);
+  --color-div-on: var(--div-on);
 
-  /* rounded-lg = 12px, rounded-sm = 4px 로만 씁니다. (알약 배지만 rounded-full) */
   --radius-sm: var(--radius-badge);
   --radius-md: var(--radius);
   --radius-lg: var(--radius);
@@ -115,43 +117,81 @@
    글자 크기 — type-hero, type-title 같은 이름으로 씁니다.
    ========================================================================== */
 @utility type-hero {
-  /* 홈 큰 제목 */
-  font-size: 28px;
-  line-height: 1.35;
-  font-weight: 900;
-  letter-spacing: -0.01em;
-  /* 넓은 화면(폭 768px 이상)에서는 40px */
-  @variant md {
-    font-size: 40px;
-  }
+  font-size: 30px; line-height: 1.3; font-weight: 800; letter-spacing: -0.02em;
+  @variant md { font-size: 44px; }
 }
-@utility type-title {
-  /* 화면 제목 */
-  font-size: 22px;
-  line-height: 1.4;
-  font-weight: 700;
+@utility type-title { font-size: 22px; line-height: 1.4; font-weight: 700; letter-spacing: -0.01em; }
+@utility type-section { font-size: 17px; line-height: 1.4; font-weight: 700; }
+@utility type-name { font-size: 16px; line-height: 1.4; font-weight: 700; }
+@utility type-body { font-size: 15px; line-height: 1.65; }
+@utility type-sub { font-size: 13px; line-height: 1.5; }
+
+/* ==========================================================================
+   부품 모양 — 컴포넌트에서는 ui-card, ui-cta 같은 이름만 붙이고,
+   실제 모양(테두리·그림자·간격·움직임)은 여기 한 곳에서 정합니다.
+   ========================================================================== */
+/* 간격 규칙: 4px 단위. 구역 사이 40px(넓은 화면 56px), 카드 사이 10px(12px).
+   어두운 면 위에 얇은 선, 강조할 곳에만 은은한 빛을 씁니다. */
+@utility ui-top {
+  background:
+    radial-gradient(70% 120% at 15% 115%, rgba(139, 155, 255, 0.22), transparent 62%),
+    radial-gradient(55% 110% at 88% 125%, rgba(180, 139, 255, 0.18), transparent 60%),
+    var(--color-tint-bg);
+  border-bottom: 1px solid var(--border); border-radius: 0 0 28px 28px; padding-bottom: 28px;
+  @variant md { padding-bottom: 44px; }
 }
-@utility type-section {
-  /* 구역 제목 */
-  font-size: 17px;
-  line-height: 1.4;
-  font-weight: 700;
+@utility ui-topbar { background: var(--color-tint-bg); }
+@utility ui-logo {
+  font-size: 18px; line-height: 1.4; font-weight: 800; color: transparent;
+  background: linear-gradient(90deg, var(--primary), var(--color-highlight)); background-clip: text; -webkit-background-clip: text;
 }
-@utility type-name {
-  /* 동아리 이름 */
-  font-size: 16px;
-  line-height: 1.4;
-  font-weight: 700;
+@utility ui-menu { transition: color 150ms ease-out; &:hover { color: var(--foreground); } }
+@utility ui-tabbar {
+  background: rgba(10, 12, 20, 0.86); backdrop-filter: blur(12px); border-top: 1px solid var(--border);
 }
-@utility type-body {
-  /* 본문 */
-  font-size: 15px;
-  line-height: 1.6;
+@utility ui-mark {
+  color: transparent; background: linear-gradient(90deg, var(--primary), var(--color-highlight));
+  background-clip: text; -webkit-background-clip: text;
+  filter: drop-shadow(0 0 14px rgba(139, 155, 255, 0.45));
 }
-@utility type-sub {
-  /* 보조 설명 */
-  font-size: 13px;
-  line-height: 1.5;
+@utility ui-hero { padding-top: 16px; @variant md { padding-top: 48px; } }
+@utility ui-section { margin-top: 40px; @variant md { margin-top: 56px; } }
+@utility ui-tiles { gap: 10px; @variant md { gap: 12px; } }
+@utility ui-tile {
+  height: 72px; padding: 0 14px; border-radius: var(--radius);
+  border: 1px solid color-mix(in srgb, currentColor 28%, transparent);
+  transition: box-shadow 200ms ease-out, border-color 200ms ease-out;
+  @variant md { height: 84px; padding: 0 18px; }
+  &:hover { border-color: currentColor; box-shadow: 0 0 24px color-mix(in srgb, currentColor 28%, transparent); }
+}
+@utility ui-tile-name { font-size: 14px; line-height: 1.3; font-weight: 700; }
+@utility ui-tile-count { font-size: 26px; line-height: 1; font-weight: 800; }
+@utility ui-list { gap: 10px; @variant md { gap: 12px; } }
+@utility ui-card {
+  background: var(--card); padding: 12px; border: 1px solid var(--border); border-radius: var(--radius);
+  transition: box-shadow 200ms ease-out, border-color 200ms ease-out;
+  &:hover { border-color: var(--primary); box-shadow: 0 8px 28px rgba(139, 155, 255, 0.18); }
+}
+@utility ui-bar { width: 4px; height: 36px; border-radius: 999px; }
+@utility ui-pill { border-radius: 999px; }
+@utility ui-cta {
+  background: linear-gradient(135deg, var(--primary), var(--color-highlight)); color: var(--primary-foreground);
+  border-radius: var(--radius); box-shadow: 0 0 24px rgba(139, 155, 255, 0.35);
+  transition: box-shadow 200ms ease-out, filter 200ms ease-out;
+  &:hover { filter: brightness(1.08); box-shadow: 0 0 36px rgba(139, 155, 255, 0.5); }
+}
+@utility ui-chip {
+  background: rgba(255, 255, 255, 0.06); border: 1px solid var(--border); border-radius: var(--radius);
+  transition: border-color 150ms ease-out;
+  &:hover { border-color: var(--primary); }
+}
+@utility ui-filter { border-radius: 999px; }
+@utility ui-search {
+  border: 1px solid var(--input) !important;
+  &:focus-visible { box-shadow: 0 0 0 3px rgba(139, 155, 255, 0.25); }
+}
+@utility ui-dialog {
+  @variant md { box-shadow: 0 24px 64px rgba(0, 0, 0, 0.6), 0 0 40px rgba(139, 155, 255, 0.12); }
 }
 
 @layer base {
@@ -164,5 +204,11 @@
   body {
     @apply bg-background text-foreground type-body;
     word-break: keep-all; /* 한글이 단어 중간에서 끊기지 않게 */
+  }
+  /* 움직임을 줄이도록 설정한 기기에서는 전환 효과를 끕니다. */
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      transition: none !important;
+    }
   }
 }

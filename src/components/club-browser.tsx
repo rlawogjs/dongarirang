@@ -99,7 +99,7 @@ function ClubBrowserView({
                   replace
                   scroll={false}
                   aria-current={selected ? "true" : undefined}
-                  className={`flex h-11 items-center rounded-lg px-3.5 font-bold whitespace-nowrap ${color}`}
+                  className={`flex h-11 ui-filter items-center px-3.5 font-bold whitespace-nowrap ${color}`}
                 >
                   {choice}
                 </Link>

@@ -32,9 +32,9 @@ function Nav({ pathname }: { pathname: string | null }) {
   return (
     <>
       {/* 넓은 화면: 위쪽 메뉴 (md 미만에서는 숨김) — 바로 아래 이어지는 화면 위쪽 색 면과 같은 색 */}
-      <header className="hidden bg-tint md:block">
+      <header className="ui-topbar hidden md:block">
         <div className="mx-auto flex h-16 w-full max-w-[1104px] items-center justify-between px-8">
-          <Link href="/" className="type-section flex h-11 items-center font-black text-primary">
+          <Link href="/" className="ui-logo flex h-11 items-center">
             동아리랑
           </Link>
           <nav aria-label="주 메뉴">
@@ -46,7 +46,7 @@ function Nav({ pathname }: { pathname: string | null }) {
                     <Link
                       href={item.href}
                       aria-current={active ? "page" : undefined}
-                      className={`flex h-11 items-center px-3 ${menuColor(active)}`}
+                      className={`ui-menu flex h-11 items-center px-3 ${menuColor(active)}`}
                     >
                       {item.label}
                     </Link>
@@ -72,7 +72,7 @@ function Nav({ pathname }: { pathname: string | null }) {
       {/* 휴대폰: 아래 고정 탭 (md 이상에서는 숨김) */}
       <nav
         aria-label="주 메뉴"
-        className="fixed inset-x-0 bottom-0 z-10 border-t border-border bg-background md:hidden"
+        className="ui-tabbar fixed inset-x-0 bottom-0 z-10 md:hidden"
       >
         <ul className="mx-auto flex w-full max-w-[480px]">
           {MENU.map((item) => {

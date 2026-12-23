@@ -18,14 +18,14 @@ export default async function HomePage() {
       <PageTop>
         {/* 휴대폰 전용 머리줄 — 넓은 화면에서는 위쪽 메뉴에 로고가 있어서 숨깁니다. */}
         <header className="flex h-14 items-center justify-between md:hidden">
-          <span className="type-section font-black text-primary">동아리랑</span>
+          <span className="ui-logo">동아리랑</span>
           <span className="type-sub text-muted-foreground">글로벌캠퍼스</span>
         </header>
 
-        <section className="pt-4 md:pt-12">
+        <section className="ui-hero">
           <h1 className="type-hero">
             나에게 맞는 {/* "동아리" 글자 뒤에만 노란 형광펜 바탕 */}
-            <span className="bg-highlight">동아리</span>,
+            <span className="ui-mark">동아리</span>,
             <br />
             한눈에 찾기
           </h1>
@@ -44,20 +44,20 @@ export default async function HomePage() {
       </PageTop>
 
       <PageBody>
-        <section className="mt-8 md:mt-12">
+        <section className="ui-section">
           <h2 className="type-section">분과별 보기</h2>
-          <ul className="mt-3 grid grid-cols-2 gap-2 md:grid-cols-3">
+          <ul className="ui-tiles mt-3 grid grid-cols-2 md:grid-cols-3">
             {counts.map(({ division, count }) => (
               <li key={division}>
                 <Link
                   href={`/clubs?division=${encodeURIComponent(division)}`}
                   // 분과마다 그 분과의 옅은 바탕 + 진한 글자
-                  className={`flex h-[68px] items-center md:h-[76px] justify-between gap-2 rounded-lg px-3 md:px-4 ${divisionColor(division).soft}`}
+                  className={`ui-tile flex items-center justify-between gap-2 ${divisionColor(division).soft}`}
                 >
-                  <span className="text-[14px] leading-tight font-bold">
+                  <span className="ui-tile-name">
                     {division}
                   </span>
-                  <span className="text-[24px] leading-none font-black">
+                  <span className="ui-tile-count">
                     {count}
                   </span>
                 </Link>
@@ -66,7 +66,7 @@ export default async function HomePage() {
           </ul>
         </section>
 
-        <section className="mt-8 md:mt-12">
+        <section className="ui-section">
           <div className="flex items-center justify-between">
             <h2 className="type-section">동아리 둘러보기</h2>
             <Link

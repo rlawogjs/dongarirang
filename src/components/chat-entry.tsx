@@ -33,7 +33,7 @@ export function ChatEntryButton() {
     <button
       type="button"
       onClick={() => openChat()}
-      className="flex h-12 w-full shrink-0 cursor-pointer items-center justify-center gap-2 rounded-lg bg-primary px-4 font-bold whitespace-nowrap text-primary-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring md:h-11 md:w-auto"
+      className="flex h-12 w-full shrink-0 cursor-pointer items-center justify-center gap-2 ui-cta px-4 font-bold whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring md:h-11 md:w-auto"
     >
       <MessageCircle aria-hidden className="size-5" />
       AI 도우미에게 물어보기
@@ -54,7 +54,7 @@ export function ChatExamples() {
             <button
               type="button"
               onClick={() => openChat(example)}
-              className="flex min-h-11 w-full cursor-pointer items-center rounded-lg bg-background px-3 text-left font-medium whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+              className="flex min-h-11 w-full cursor-pointer items-center ui-chip px-3 text-left font-medium whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
             >
               {example}
             </button>

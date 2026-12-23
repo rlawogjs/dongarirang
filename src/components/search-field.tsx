@@ -20,7 +20,7 @@ export function SearchField(props: ComponentProps<"input">) {
         autoComplete="off"
         {...props}
         // 검색창은 테두리를 2px, 기본 글자색으로 또렷하게 합니다.
-        className={`border-2 border-foreground pl-10 ${props.className ?? ""}`}
+        className={`ui-search pl-10 ${props.className ?? ""}`}
       />
     </div>
   );

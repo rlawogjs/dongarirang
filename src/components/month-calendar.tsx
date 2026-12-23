@@ -285,7 +285,7 @@ export function MonthCalendar({
                   {/* 그 동아리 분과의 진한 색 막대 */}
                   <span
                     aria-hidden
-                    className={`h-10 w-2 shrink-0 rounded-sm ${divisionColor(r.division).bar}`}
+                    className={`ui-bar shrink-0 ${divisionColor(r.division).bar}`}
                   />
                   <span className="flex min-w-0 flex-1 flex-col">
                     <span className="type-name">{r.clubName}</span>

@@ -12,7 +12,7 @@ type FrameProps = { children: ReactNode; narrow?: boolean };
 
 export function PageTop({ children, narrow = false }: FrameProps) {
   return (
-    <div className="rounded-b-[24px] bg-tint pb-6 md:pb-10">
+    <div className="ui-top">
       <div className={CONTAINER}>
         <div className={narrow ? NARROW : undefined}>{children}</div>
       </div>

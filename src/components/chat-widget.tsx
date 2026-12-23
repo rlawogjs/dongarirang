@@ -228,7 +228,7 @@ export function ChatWidget() {
     <section
       role="dialog"
       aria-label={TITLE}
-      className="fixed inset-0 z-30 flex flex-col overflow-hidden bg-background md:inset-auto md:right-6 md:bottom-6 md:h-[600px] md:max-h-[calc(100dvh-48px)] md:w-[400px] md:rounded-lg md:border md:border-border"
+      className="ui-dialog fixed inset-0 z-30 flex flex-col overflow-hidden bg-background md:inset-auto md:right-6 md:bottom-6 md:h-[600px] md:max-h-[calc(100dvh-48px)] md:w-[400px] md:rounded-lg md:border md:border-border"
     >
       <header className="flex h-14 shrink-0 items-center justify-between border-b border-border pr-1 pl-4">
         <h2 className="type-section">{TITLE}</h2>

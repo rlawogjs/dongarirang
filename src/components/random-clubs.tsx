@@ -37,7 +37,7 @@ export function RandomClubs({ clubs }: { clubs: Club[] }) {
           Array.from({ length: COUNT }, (_, i) => (
             <li
               key={i}
-              className={`${ITEM_CLASS} ${CLUB_CARD_HEIGHT_CLASS} rounded-lg border border-border`}
+              className={`${ITEM_CLASS} ${CLUB_CARD_HEIGHT_CLASS} ui-card`}
               aria-hidden
             />
           ))

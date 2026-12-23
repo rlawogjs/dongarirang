@@ -19,37 +19,37 @@ export type DivisionColor = {
 const COLORS: Record<Division, DivisionColor> = {
   개인스포츠레저: {
     soft: "bg-div-individual-soft text-div-individual",
-    solid: "bg-div-individual text-white",
+    solid: "bg-div-individual text-div-on",
     bar: "bg-div-individual",
     band: "bg-div-individual-soft",
   },
   팀스포츠레저: {
     soft: "bg-div-team-soft text-div-team",
-    solid: "bg-div-team text-white",
+    solid: "bg-div-team text-div-on",
     bar: "bg-div-team",
     band: "bg-div-team-soft",
   },
   공연예술: {
     soft: "bg-div-performance-soft text-div-performance",
-    solid: "bg-div-performance text-white",
+    solid: "bg-div-performance text-div-on",
     bar: "bg-div-performance",
     band: "bg-div-performance-soft",
   },
   창작예술: {
     soft: "bg-div-creative-soft text-div-creative",
-    solid: "bg-div-creative text-white",
+    solid: "bg-div-creative text-div-on",
     bar: "bg-div-creative",
     band: "bg-div-creative-soft",
   },
   종교봉사: {
     soft: "bg-div-service-soft text-div-service",
-    solid: "bg-div-service text-white",
+    solid: "bg-div-service text-div-on",
     bar: "bg-div-service",
     band: "bg-div-service-soft",
   },
   학술응용: {
     soft: "bg-div-academic-soft text-div-academic",
-    solid: "bg-div-academic text-white",
+    solid: "bg-div-academic text-div-on",
     bar: "bg-div-academic",
     band: "bg-div-academic-soft",
   },
