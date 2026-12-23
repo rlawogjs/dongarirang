@@ -22,14 +22,15 @@ export default async function GuidePage() {
   return (
     <main>
       <PageTop narrow>
-        <h1 className="type-title pt-6 md:pt-10">{GUIDE_TITLE}</h1>
-        <p className="mt-2 text-muted-foreground">{GUIDE_INTRO}</p>
+        <p className="ui-kicker">GUIDE</p>
+        <h1 className="type-title mt-2">{GUIDE_TITLE}</h1>
+        <p className="mt-3 text-muted-foreground">{GUIDE_INTRO}</p>
       </PageTop>
 
       <PageBody narrow>
         <GuideSteps clubs={clubs} />
 
-        <aside className="type-sub mt-8 space-y-2 rounded-lg bg-muted px-4 py-4 text-muted-foreground">
+        <aside className="type-sub mt-8 space-y-2 border-l-2 border-foreground bg-muted px-4 py-4 text-muted-foreground">
           {GUIDE_NOTES.map((note) => (
             <p key={note}>{note}</p>
           ))}

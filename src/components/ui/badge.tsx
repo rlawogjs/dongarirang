@@ -1,4 +1,4 @@
-// shadcn/ui 배지를 디자인 규칙(모서리 4px, 그림자 없음)에 맞춘 것입니다.
+// shadcn/ui 배지를 디자인 규칙(직각 모서리, 그림자 없음)에 맞춘 것입니다.
 import * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "cn"
@@ -8,7 +8,7 @@ const badgeVariants = cva(
   {
     variants: {
       variant: {
-        // 남색 테두리 + 남색 글씨 (예: 준동아리)
+        // 붉은 테두리 + 붉은 글씨 (예: 준동아리)
         outline: "border-primary bg-background text-primary",
         // 옅은 면 바탕 (예: 일정 종류)
         muted: "border-transparent bg-muted text-muted-foreground",

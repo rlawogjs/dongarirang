@@ -3,44 +3,41 @@
 @import "shadcn/tailwind.css";
 
 /* ==========================================================================
-   시안 C-3 — 라이트 (C안의 모양을 밝은 라벤더 바탕으로)
+   시안 1 — 매거진 (크림색 종이 바탕 + 명조 제목 + 붉은 강조색, 모서리는 모두 직각)
    디자인 값 모음 — 색을 바꾸고 싶으면 여기 한 군데만 고치면 됩니다.
    ========================================================================== */
 :root {
   /* 색 */
-  --color-bg: #f4f5fb; /* 바탕 */
-  --color-text: #171a2b; /* 기본 글자 */
-  --color-text-sub: #5a6079; /* 보조 글자 */
-  --color-navy: #4f5bd5; /* 강조색 */
+  --color-bg: #faf7ee; /* 바탕 (크림색 종이) */
+  --color-text: #181916; /* 기본 글자·굵은 선 (잉크색) */
+  --color-text-sub: #5d5b53; /* 보조 글자 */
+  --color-navy: #cd3619; /* 강조색 (붉은색) */
   --color-on-navy: #ffffff; /* 강조색 위의 글자 */
-  --color-surface: #e9ebf7; /* 옅은 면 */
-  --color-card-bg: #ffffff; /* 카드 바탕 */
-  --color-divider: #d9dcee; /* 구분선 */
-  --color-input-border: #b9bedb; /* 입력창 테두리 */
-  --color-sat: #2563eb; /* 달력 토요일 */
-  --color-sun: #c81e1e; /* 달력 일요일·공휴일 */
+  --color-surface: #f0ebdc; /* 옅은 면 */
+  --color-card-bg: #ffffff; /* 입력창·검색창 바탕 */
+  --color-divider: #d1cec4; /* 얇은 구분선 */
+  --color-input-border: #babbbe; /* 입력창 테두리 */
+  --color-sat: #1d4fbf; /* 달력 토요일 */
+  --color-sun: #cd3619; /* 달력 일요일·공휴일 */
 
-  --color-highlight: #8b4fd9; /* 홈 큰 제목 "동아리" 강조 */
-  --color-tint-bg: #e6e8fa; /* 각 화면 맨 위 영역의 바탕 */
-
-  /* 분과 색 — 분과마다 바탕색(-soft)과 글자색 한 쌍 */
-  --div-individual-soft: #e3eeff; /* 개인스포츠레저 */
+  /* 분과 색 — 분과마다 바탕색(-soft)과 글자색 한 쌍 (분과 표시, 달력의 모집 기간에 씁니다) */
+  --div-individual-soft: #dfe8f7; /* 개인스포츠레저 */
   --div-individual: #1b4fb8;
-  --div-team-soft: #ddf5e6; /* 팀스포츠레저 */
+  --div-team-soft: #dcefdc; /* 팀스포츠레저 */
   --div-team: #12703c;
-  --div-performance-soft: #eee5ff; /* 공연예술 */
+  --div-performance-soft: #e9e0f7; /* 공연예술 */
   --div-performance: #5b2bb5;
-  --div-creative-soft: #ffe3ee; /* 창작예술 */
+  --div-creative-soft: #f9dfe6; /* 창작예술 */
   --div-creative: #b01e5a;
-  --div-service-soft: #fff0cc; /* 종교봉사 */
+  --div-service-soft: #f8e9bf; /* 종교봉사 */
   --div-service: #7a4f00;
-  --div-academic-soft: #d9f4f4; /* 학술응용 */
+  --div-academic-soft: #d6eeea; /* 학술응용 */
   --div-academic: #0b6a6e;
-  --div-on: #ffffff; /* 분과 진한 색 바탕 위의 글자 (선택된 분과 버튼) */
+  --div-on: #ffffff; /* 분과 진한 색 바탕 위의 글자 */
 
-  /* 모서리 */
-  --radius: 14px; /* 버튼·입력창·카드 */
-  --radius-badge: 6px; /* 작은 표시(배지) */
+  /* 모서리 — 매거진 시안은 모두 직각입니다. */
+  --radius: 0px; /* 버튼·입력창·카드 */
+  --radius-badge: 0px; /* 작은 표시(배지) */
 
   /* ------------------------------------------------------------------------
      아래는 shadcn/ui 부품이 쓰는 이름에 위의 색을 연결한 것입니다.
@@ -69,7 +66,9 @@
   --font-sans:
     var(--font-body), "Apple SD Gothic Neo", "Malgun Gothic", system-ui,
     sans-serif;
-  --font-heading: var(--font-sans);
+  /* 제목용 명조 글꼴 (font-serif) */
+  --font-serif: var(--font-title), "AppleMyungjo", "Nanum Myeongjo", "Batang", serif;
+  --font-heading: var(--font-serif);
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -90,7 +89,6 @@
   --color-ring: var(--ring);
   --color-saturday: var(--color-sat); /* text-saturday */
   --color-holiday: var(--color-sun); /* text-holiday */
-  --color-tint: var(--color-tint-bg);
 
   /* 분과 색: 화면에서는 src/lib/division-colors.ts의 divisionColor()로 꺼내 씁니다. */
   --color-div-individual-soft: var(--div-individual-soft);
@@ -114,83 +112,146 @@
 
 /* ==========================================================================
    글자 크기 — type-hero, type-title 같은 이름으로 씁니다.
+   제목(hero·title·section)은 명조, 나머지는 고딕입니다.
    ========================================================================== */
 @utility type-hero {
-  font-size: 30px; line-height: 1.3; font-weight: 800; letter-spacing: -0.02em;
-  @variant md { font-size: 44px; }
+  font-family: var(--font-serif); font-weight: 900; line-height: 1.14; letter-spacing: -0.05em;
+  font-size: clamp(30px, 9vw, 44px);
+  @variant md { font-size: clamp(40px, 5vw, 58px); }
 }
-@utility type-title { font-size: 22px; line-height: 1.4; font-weight: 700; letter-spacing: -0.01em; }
-@utility type-section { font-size: 17px; line-height: 1.4; font-weight: 700; }
+@utility type-title {
+  font-family: var(--font-serif); font-weight: 900; line-height: 1.2; letter-spacing: -0.045em;
+  font-size: 32px;
+  @variant md { font-size: 46px; }
+}
+@utility type-section {
+  font-family: var(--font-serif); font-weight: 700; line-height: 1.35; letter-spacing: -0.035em;
+  font-size: 20px;
+  @variant md { font-size: 23px; }
+}
 @utility type-name { font-size: 16px; line-height: 1.4; font-weight: 700; }
-@utility type-body { font-size: 15px; line-height: 1.65; }
+@utility type-body { font-size: 15px; line-height: 1.65; letter-spacing: -0.02em; }
 @utility type-sub { font-size: 13px; line-height: 1.5; }
 
 /* ==========================================================================
    부품 모양 — 컴포넌트에서는 ui-card, ui-cta 같은 이름만 붙이고,
-   실제 모양(테두리·그림자·간격·움직임)은 여기 한 곳에서 정합니다.
+   실제 모양(선·간격·움직임)은 여기 한 곳에서 정합니다.
    ========================================================================== */
-/* 간격 규칙: 4px 단위. 구역 사이 40px(넓은 화면 56px), 카드 사이 10px(12px).
-   어두운 면 위에 얇은 선, 강조할 곳에만 은은한 빛을 씁니다. */
-@utility ui-top {
-  background:
-    radial-gradient(70% 120% at 15% 115%, rgba(79, 91, 213, 0.22), transparent 62%),
-    radial-gradient(55% 110% at 88% 125%, rgba(139, 79, 217, 0.18), transparent 60%),
-    var(--color-tint-bg);
-  border-bottom: 1px solid var(--border); border-radius: 0 0 28px 28px; padding-bottom: 28px;
-  @variant md { padding-bottom: 44px; }
+/* 규칙: 그림자·둥근 모서리 없이 "선"으로 구역을 나눕니다.
+   굵은 선은 잉크색(맨 위 메뉴 아래 겹선, 화면 위쪽 영역 아래 2px), 얇은 선은 구분선 색. */
+
+/* 맨 위 메뉴 줄 — 아래에 신문 제호처럼 겹선 */
+@utility ui-topbar {
+  height: 68px; border-bottom: 4px double var(--foreground);
+  @variant md { height: 83px; }
 }
-@utility ui-topbar { background: var(--color-tint-bg); }
 @utility ui-logo {
-  font-size: 18px; line-height: 1.4; font-weight: 800; color: transparent;
-  background: linear-gradient(90deg, var(--primary), var(--color-highlight)); background-clip: text; -webkit-background-clip: text;
+  font-family: var(--font-serif); font-size: 22px; line-height: 1; font-weight: 900; letter-spacing: -0.07em;
+  @variant md { font-size: 25px; }
 }
-@utility ui-menu { transition: color 150ms ease-out; &:hover { color: var(--foreground); } }
-@utility ui-tabbar {
-  background: rgba(244, 245, 251, 0.88); backdrop-filter: blur(12px); border-top: 1px solid var(--border);
+@utility ui-menu {
+  font-size: 15px; font-weight: 600; transition: color 150ms ease-out;
+  &:hover { color: var(--primary); }
 }
-@utility ui-mark {
-  color: transparent; background: linear-gradient(90deg, var(--primary), var(--color-highlight));
-  background-clip: text; -webkit-background-clip: text;
-  filter: drop-shadow(0 0 14px rgba(79, 91, 213, 0.45));
+@utility ui-tabbar { background: var(--background); border-top: 1px solid var(--border); }
+
+/* 화면 맨 위 영역(제목·검색창) — 아래에 굵은 선 */
+@utility ui-top {
+  padding: 24px 0 28px; border-bottom: 2px solid var(--foreground);
+  @variant md { padding: 44px 0 48px; }
 }
-@utility ui-hero { padding-top: 16px; @variant md { padding-top: 48px; } }
-@utility ui-section { margin-top: 40px; @variant md { margin-top: 56px; } }
-@utility ui-tiles { gap: 10px; @variant md { gap: 12px; } }
+/* 제목 위의 작은 영문 표시 (예: HUFS GLOBAL / 6개 분과) */
+@utility ui-kicker {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 12px; line-height: 1.5; font-weight: 600; letter-spacing: 0.08em;
+}
+/* 큰 제목 속 강조 낱말 — 붉은색 기울임 */
+@utility ui-mark { color: var(--primary); font-style: italic; }
+/* 붉은 기울임 숫자 (분과별 동아리 수, 가이드 단계 번호) */
+@utility ui-num {
+  font-family: Georgia, "Times New Roman", serif; font-style: italic; font-weight: 400;
+  font-size: 18px; line-height: 1; letter-spacing: 0; color: var(--primary);
+  @variant md { font-size: 25px; }
+}
+
+/* 홈 맨 위: 왼쪽에 제목·검색창, 오른쪽에 레코드판 그림 (휴대폰은 그림이 위) */
+@utility ui-hero {
+  display: grid; gap: 18px;
+  @variant md { grid-template-columns: minmax(0, 1fr) 38%; align-items: center; gap: 0; }
+  @variant lg { grid-template-columns: minmax(0, 1fr) 46%; }
+}
+@utility ui-hero-art {
+  display: grid; place-items: center;
+  @variant md { order: 2; }
+}
+/* 레코드판 — CSS로만 그린 그림입니다. */
+@utility ui-disc {
+  width: 152px; aspect-ratio: 1; border-radius: 50%;
+  background:
+    radial-gradient(circle, #fff 1%, #151515 1.2% 2%, #fd5531 2.1% 17%, #111 17.2% 19%, transparent 19.2%),
+    repeating-radial-gradient(#111a 0 2px, transparent 3px 4px),
+    conic-gradient(#111, #555, #111, #151515, #666, #111, #111);
+  box-shadow: 6px 8px 0 #1112; transform: rotate(-18deg);
+  display: grid; place-items: center; padding-bottom: 16px;
+  color: #fff; font: italic bold 11px Georgia, serif; letter-spacing: 0;
+  @variant md { width: 78%; padding-bottom: 10%; font-size: 19px; box-shadow: 12px 16px 0 #1112; }
+  @variant lg { font-size: 23px; }
+}
+
+@utility ui-section { margin-top: 28px; @variant md { margin-top: 36px; } }
+
+/* 분과 타일 — 칸마다 왼쪽에 세로선, 이름 아래에 붉은 숫자 */
+@utility ui-tiles { row-gap: 18px; }
 @utility ui-tile {
-  height: 72px; padding: 0 14px; border-radius: var(--radius);
-  border: 1px solid color-mix(in srgb, currentColor 28%, transparent);
-  transition: box-shadow 200ms ease-out, border-color 200ms ease-out;
-  @variant md { height: 84px; padding: 0 18px; }
-  &:hover { border-color: currentColor; box-shadow: 0 0 24px color-mix(in srgb, currentColor 28%, transparent); }
+  display: flex; flex-direction: column; align-items: flex-start; gap: 10px;
+  height: 100%; padding: 7px 10px; border-left: 1px solid var(--foreground);
+  transition: color 150ms ease-out;
+  @variant md { padding: 8px 15px; }
+  &:hover { color: var(--primary); }
 }
-@utility ui-tile-name { font-size: 14px; line-height: 1.3; font-weight: 700; }
-@utility ui-tile-count { font-size: 26px; line-height: 1; font-weight: 800; }
-@utility ui-list { gap: 10px; @variant md { gap: 12px; } }
+@utility ui-tile-name { font-size: 14px; line-height: 1.3; font-weight: 700; @variant md { font-size: 16px; } }
+
+/* 동아리 카드 — 위아래 얇은 선만 있는 목차 줄 */
+@utility ui-list { gap: 12px; }
 @utility ui-card {
-  background: var(--card); padding: 12px; border: 1px solid var(--border); border-radius: var(--radius);
-  transition: box-shadow 200ms ease-out, border-color 200ms ease-out;
-  &:hover { border-color: var(--primary); box-shadow: 0 8px 28px rgba(79, 91, 213, 0.18); }
+  padding: 16px 12px 16px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  transition: color 150ms ease-out, border-color 150ms ease-out;
+  &:hover { color: var(--primary); border-color: var(--primary); }
 }
-@utility ui-bar { width: 4px; height: 36px; border-radius: 999px; }
-@utility ui-pill { border-radius: 999px; }
+@utility ui-bar { width: 4px; height: 36px; }
+@utility ui-pill { border-radius: 0; }
+
+/* 붉은 바탕 버튼 (AI 도우미) */
 @utility ui-cta {
-  background: linear-gradient(135deg, var(--primary), var(--color-highlight)); color: var(--primary-foreground);
-  border-radius: var(--radius); box-shadow: 0 0 24px rgba(79, 91, 213, 0.35);
-  transition: box-shadow 200ms ease-out, filter 200ms ease-out;
-  &:hover { filter: brightness(1.08); box-shadow: 0 0 36px rgba(79, 91, 213, 0.5); }
+  background: var(--primary); color: var(--primary-foreground); font-weight: 700;
+  transition: opacity 150ms ease-out;
+  &:hover { opacity: 0.82; }
 }
+/* 글자만 있는 작은 버튼 (예시 질문, 전체 보기) */
 @utility ui-chip {
-  background: #ffffff; border: 1px solid var(--border); border-radius: var(--radius);
-  transition: border-color 150ms ease-out;
-  &:hover { border-color: var(--primary); }
+  transition: color 150ms ease-out;
+  &:hover { color: var(--primary); }
 }
-@utility ui-filter { border-radius: 999px; }
+/* 분과 선택 버튼 — 선택되면 잉크색 바탕 */
+@utility ui-filter {
+  border: 1px solid var(--foreground); transition: background-color 150ms ease-out, color 150ms ease-out;
+  &:hover { background: var(--foreground); color: var(--background); }
+}
+/* 검색창 — 흰 바탕 상자 안에 입력창과 화살표 버튼 */
 @utility ui-search {
-  border: 1px solid var(--input) !important;
-  &:focus-visible { box-shadow: 0 0 0 3px rgba(79, 91, 213, 0.25); }
+  display: flex; align-items: center; gap: 6px; padding: 5px;
+  background: var(--card); border: 1px solid var(--input);
+  &:focus-within { border-color: var(--foreground); outline: 1px solid var(--foreground); }
+}
+@utility ui-search-go {
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  width: 52px; height: 44px; cursor: pointer;
+  background: var(--primary); color: var(--primary-foreground);
+  transition: opacity 150ms ease-out;
+  &:hover { opacity: 0.82; }
 }
 @utility ui-dialog {
-  @variant md { box-shadow: 0 24px 64px rgba(23, 26, 43, 0.18), 0 0 40px rgba(79, 91, 213, 0.12); }
+  @variant md { border-color: var(--foreground); box-shadow: 0 18px 50px rgba(24, 25, 22, 0.18); }
 }
 
 @layer base {

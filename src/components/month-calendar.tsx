@@ -1,7 +1,8 @@
 // 월별 달력입니다. 모집 기간인 날에는 그 동아리 분과의 옅은 색을 칠합니다.
 // (같은 날 여러 분과가 모집 중이면 옅은 면 색으로 칠합니다.)
-// 일정이 있는 날은 휴대폰에서는 남색 점, 넓은 화면에서는 칸 안에 일정 제목을 보여 줍니다.
+// 일정이 있는 날은 휴대폰에서는 검은 점, 넓은 화면에서는 칸 안에 일정 제목을 보여 줍니다.
 // 토요일은 파랑, 일요일과 공휴일은 빨강이고, 공휴일은 날짜 아래에 이름이 나옵니다.
+// (빨강은 공휴일에만 쓰려고, 오늘·일정 표시는 잉크색으로 합니다.)
 "use client";
 
 import { ChevronLeft, ChevronRight } from "lucide-react";
@@ -102,7 +103,7 @@ export function MonthCalendar({
 
   return (
     <>
-      <div className="mt-4 flex items-center justify-between">
+      <div className="mt-6 flex items-center justify-between md:mt-8">
         <Button
           variant="outline"
           size="icon"
@@ -124,11 +125,11 @@ export function MonthCalendar({
         </Button>
       </div>
 
-      <div className="mt-4 grid grid-cols-7 gap-y-1 text-center">
+      <div className="mt-4 grid grid-cols-7 gap-y-1 text-center md:gap-y-0 md:pl-px">
         {WEEKDAYS.map((weekday, weekdayIndex) => (
           <div
             key={weekday}
-            className={`type-sub pb-1 ${weekdayColor(weekdayIndex) || "text-muted-foreground"}`}
+            className={`ui-kicker pb-2 ${weekdayColor(weekdayIndex) || "text-muted-foreground"}`}
           >
             {weekday}
           </div>
@@ -161,7 +162,7 @@ export function MonthCalendar({
           const dayColor =
             holidayName !== undefined
               ? "text-holiday"
-              : weekdayColor(index % 7) || (isToday ? "text-primary" : "");
+              : weekdayColor(index % 7);
           // 공휴일 칸은 누를 수 있는 버튼으로 만들어, 누르면 달력 아래에 전체 이름이 나옵니다.
           const Cell = holidayName !== undefined ? "button" : "div";
 
@@ -174,8 +175,8 @@ export function MonthCalendar({
                 "aria-expanded": openHoliday === dateKey,
                 onClick: () => setOpenHoliday(openHoliday === dateKey ? null : dateKey),
               })}
-              className={`mx-0.5 flex h-14 min-w-0 flex-col items-center justify-start rounded-lg border pt-1.5 md:h-28 md:items-start md:justify-start md:overflow-hidden md:p-2 md:text-left ${
-                isToday ? "border-primary" : "border-transparent md:border-border"
+              className={`flex h-14 min-w-0 flex-col items-center justify-start border pt-1.5 md:-mt-px md:-ml-px md:h-28 md:items-start md:justify-start md:overflow-hidden md:p-2 md:text-left ${
+                isToday ? "z-[1] border-foreground outline outline-1 -outline-offset-2 outline-foreground" : "border-transparent md:border-border"
               } ${recruitColor} ${holidayName !== undefined ? "cursor-pointer" : ""}`}
             >
               <span className={`${isToday ? "font-bold" : ""} ${dayColor}`}>{day}</span>
@@ -185,15 +186,15 @@ export function MonthCalendar({
                   {holidayName}
                 </span>
               )}
-              {/* 휴대폰: 일정이 있으면 남색 점 */}
+              {/* 휴대폰: 일정이 있으면 검은 점 */}
               <span
-                className={`mt-0.5 size-1.5 rounded-full md:hidden ${hasEvent ? "bg-primary" : ""}`}
+                className={`mt-0.5 size-1.5 rounded-full md:hidden ${hasEvent ? "bg-foreground" : ""}`}
               />
               {/* 넓은 화면: 칸 안에 일정 제목 */}
               {dayEvents.map((event) => (
                 <span
                   key={event.id}
-                  className="type-sub mt-0.5 line-clamp-2 hidden font-medium text-primary md:[display:-webkit-box]"
+                  className="type-sub mt-0.5 line-clamp-2 hidden font-bold md:[display:-webkit-box]"
                 >
                   {event.title}
                 </span>
@@ -212,7 +213,7 @@ export function MonthCalendar({
 
       {/* 공휴일 날짜를 누르면 전체 이름을 보여 줍니다. */}
       {openHoliday !== null && (
-        <p role="status" className="mt-3 rounded-lg bg-muted px-3 py-2.5">
+        <p role="status" className="mt-3 border-l-2 border-foreground bg-muted px-3 py-2.5">
           <span className="text-muted-foreground">
             {Number(openHoliday.slice(5, 7))}월 {Number(openHoliday.slice(8, 10))}일 (
             {WEEKDAYS[new Date(year, monthIndex, Number(openHoliday.slice(8, 10))).getDay()]}) ·{" "}
@@ -223,15 +224,15 @@ export function MonthCalendar({
 
       <ul className="type-sub mt-3 flex flex-wrap gap-x-4 gap-y-1 text-muted-foreground">
         <li className="flex items-center gap-1.5 md:hidden">
-          <span className="size-1.5 rounded-full bg-primary" />
+          <span className="size-1.5 rounded-full bg-foreground" />
           일정
         </li>
         <li className="flex items-center gap-1.5">
-          <span className="size-3 rounded-sm bg-muted" />
+          <span className="size-3 border border-border bg-muted" />
           모집 기간 (분과 색으로 표시)
         </li>
         <li className="flex items-center gap-1.5">
-          <span className="size-3 rounded-sm border border-primary" />
+          <span className="size-3 border-2 border-foreground" />
           오늘
         </li>
         <li className="flex items-center gap-1.5">
@@ -240,7 +241,7 @@ export function MonthCalendar({
         </li>
       </ul>
 
-      <section className="mt-8">
+      <section className="mt-10 md:max-w-[720px]">
         <div className="flex items-center gap-2">
           <h2 className="type-section">주요 일정</h2>
           {monthEvents.some((event) => event.isSample) && <Badge>예시 일정</Badge>}
@@ -275,7 +276,7 @@ export function MonthCalendar({
         )}
       </section>
 
-      <section className="mt-8">
+      <section className="mt-10 md:max-w-[720px]">
         <h2 className="type-section">동아리 모집 기간</h2>
         {monthRecruitments.length > 0 ? (
           <ul className="mt-3 divide-y divide-border border-y border-border">

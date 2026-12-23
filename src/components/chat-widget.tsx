@@ -228,9 +228,9 @@ export function ChatWidget() {
     <section
       role="dialog"
       aria-label={TITLE}
-      className="ui-dialog fixed inset-0 z-30 flex flex-col overflow-hidden bg-background md:inset-auto md:right-6 md:bottom-6 md:h-[600px] md:max-h-[calc(100dvh-48px)] md:w-[400px] md:rounded-lg md:border md:border-border"
+      className="ui-dialog fixed inset-0 z-30 flex flex-col overflow-hidden bg-background md:inset-auto md:right-6 md:bottom-6 md:h-[600px] md:max-h-[calc(100dvh-48px)] md:w-[400px] md:border md:border-border"
     >
-      <header className="flex h-14 shrink-0 items-center justify-between border-b border-border pr-1 pl-4">
+      <header className="flex h-14 shrink-0 items-center justify-between border-b-2 border-foreground pr-1 pl-4">
         <h2 className="type-section">{TITLE}</h2>
         <div className="flex items-center">
           {bubbles.length > 0 && (
@@ -254,7 +254,7 @@ export function ChatWidget() {
       </header>
 
       <div ref={logRef} className="flex-1 space-y-3 overflow-y-auto overscroll-contain px-4 py-4">
-        <p className="w-fit max-w-[85%] rounded-lg bg-muted px-3 py-2 whitespace-pre-line">
+        <p className="w-fit max-w-[85%] bg-muted px-3 py-2 whitespace-pre-line">
           {GREETING}
         </p>
 
@@ -266,7 +266,7 @@ export function ChatWidget() {
                 <button
                   type="button"
                   onClick={() => void send(example)}
-                  className="flex min-h-11 cursor-pointer items-center rounded-lg border border-border px-3 py-2 text-left font-medium text-primary"
+                  className="ui-chip flex min-h-11 cursor-pointer items-center border border-foreground px-3 py-2 text-left font-medium"
                 >
                   {example}
                 </button>
@@ -280,14 +280,14 @@ export function ChatWidget() {
             bubble.role === "user" ? (
               <p
                 key={index}
-                className="ml-auto w-fit max-w-[85%] rounded-lg bg-primary px-3 py-2 break-words whitespace-pre-wrap text-primary-foreground"
+                className="ml-auto w-fit max-w-[85%] bg-foreground px-3 py-2 break-words whitespace-pre-wrap text-background"
               >
                 {bubble.text}
               </p>
             ) : (
               <div key={index} className="space-y-2">
                 <p
-                  className={`w-fit max-w-[85%] rounded-lg bg-muted px-3 py-2 break-words whitespace-pre-wrap ${
+                  className={`w-fit max-w-[85%] bg-muted px-3 py-2 break-words whitespace-pre-wrap ${
                     bubble.text === "" ? "text-muted-foreground" : ""
                   }`}
                 >

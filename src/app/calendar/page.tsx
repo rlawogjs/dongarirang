@@ -23,10 +23,11 @@ export default async function CalendarPage() {
 
   return (
     <main>
-      <PageTop narrow>
-        <h1 className="type-title pt-6 md:pt-10">달력</h1>
+      <PageTop>
+        <p className="ui-kicker">CALENDAR</p>
+        <h1 className="type-title mt-2">달력</h1>
       </PageTop>
-      <PageBody narrow>
+      <PageBody>
         <MonthCalendar events={events} recruitments={recruitments} />
       </PageBody>
     </main>

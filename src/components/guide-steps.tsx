@@ -62,7 +62,11 @@ function Step({
           onClick={() => setOpen(!open)}
           className="flex min-h-16 w-full cursor-pointer items-center gap-3 py-3 text-left"
         >
-          <span className="type-sub w-11 shrink-0 font-bold text-primary">{number}단계</span>
+          {/* 단계 번호 — 붉은 기울임 숫자 (화면 낭독기에는 "0단계"로 읽힙니다) */}
+          <span className="ui-num w-8 shrink-0">
+            {number}
+            <span className="sr-only">단계</span>
+          </span>
           <span className="type-section flex-1">{title}</span>
           <ChevronDown
             aria-hidden
@@ -108,7 +112,7 @@ function SimilarClubSearch({ clubs }: { clubs: Club[] | null }) {
             placeholder="만들고 싶은 활동을 적어 보세요. 예: 밴드, 코딩"
             aria-label="비슷한 동아리 검색"
             // 안내 문구가 길어서, 휴대폰에서는 잘리지 않게 보조 설명 크기(13px)로 보여 줍니다.
-            className="pl-10 max-md:placeholder:text-[13px]"
+            className="max-md:placeholder:text-[13px]"
           />
         </form>
       </SearchWithChat>
@@ -195,7 +199,7 @@ function DocumentChecklist() {
                 className={`flex size-5 shrink-0 items-center justify-center rounded-sm border peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ring ${
                   isChecked
                     ? "border-primary bg-primary text-primary-foreground"
-                    : "border-input bg-background"
+                    : "border-input bg-card"
                 }`}
               >
                 {isChecked && <Check className="size-4" strokeWidth={3} />}
@@ -217,7 +221,7 @@ function DocumentChecklist() {
 
 export function GuideSteps({ clubs }: { clubs: Club[] | null }) {
   return (
-    <ol className="mt-6 divide-y divide-border border-y border-border">
+    <ol className="mt-2 divide-y divide-border border-b border-border">
       <Step number={0} title={STEP_TITLES[0]} defaultOpen>
         <p className="mb-4">{STEP0_TEXT}</p>
         <SimilarClubSearch clubs={clubs} />
@@ -238,7 +242,7 @@ export function GuideSteps({ clubs }: { clubs: Club[] | null }) {
 
       <Step number={4} title={STEP_TITLES[4]}>
         <BulletList items={STEP4_ITEMS} />
-        <p className="mt-4 rounded-lg border border-primary px-4 py-3 font-medium text-primary">
+        <p className="mt-4 border border-primary px-4 py-3 font-medium text-primary">
           {STEP4_NOTICE}
         </p>
       </Step>

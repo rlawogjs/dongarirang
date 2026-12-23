@@ -1,5 +1,5 @@
 // 동아리 상세 화면 (/clubs/번호)
-import { ChevronLeft } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense, type ReactNode } from "react";
@@ -27,7 +27,7 @@ export async function generateStaticParams() {
 function InfoRow({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div className="flex gap-4 py-3">
-      <dt className="type-sub w-20 shrink-0 pt-0.5 text-muted-foreground">
+      <dt className="type-sub w-20 shrink-0 pt-0.5 font-bold">
         {label}
       </dt>
       <dd className="min-w-0 flex-1 whitespace-pre-line">{children}</dd>
@@ -47,9 +47,9 @@ function BackLink() {
   return (
     <Link
       href="/clubs"
-      className="type-sub -ml-1 flex h-14 w-fit items-center gap-0.5 text-muted-foreground"
+      className="type-sub ui-chip -mt-3 flex h-11 w-fit items-center gap-1.5 font-bold"
     >
-      <ChevronLeft aria-hidden className="size-5" />
+      <ArrowLeft aria-hidden className="size-4" />
       동아리 목록
     </Link>
   );
@@ -84,16 +84,16 @@ async function ClubDetail({ params }: { params: Promise<{ id: string }> }) {
 
   return (
     <>
-      {/* 위쪽 색 면: 목록으로 돌아가기 ~ 분과 배지 ~ 이름 ~ 설명 */}
+      {/* 위쪽 영역: 목록으로 돌아가기 ~ 분과 표시 ~ 이름 ~ 설명 */}
       <PageTop narrow>
         <BackLink />
-        <header>
-          <DivisionPill division={club.division} onTint />
-          <div className="mt-2 flex items-center gap-2">
+        <header className="mt-2">
+          <DivisionPill division={club.division} />
+          <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1">
             <h1 className="type-title">{club.name}</h1>
             {club.clubType === "준동아리" && <Badge>준동아리</Badge>}
           </div>
-          <p className="mt-1 text-muted-foreground">
+          <p className="mt-2 text-muted-foreground">
             {club.division} · {club.activity}
           </p>
         </header>

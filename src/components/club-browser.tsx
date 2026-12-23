@@ -5,11 +5,9 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useState } from "react";
 
-import { SearchWithChat } from "@/components/chat-entry";
 import { CLUB_LIST_CLASS, ClubRow } from "@/components/club-row";
 import { PageBody, PageTop } from "@/components/page-frame";
 import { SearchField } from "@/components/search-field";
-import { divisionColor } from "@/lib/division-colors";
 import { filterClubs, normalizeDivision } from "@/lib/filter";
 import {
   ALL_DIVISIONS,
@@ -56,42 +54,36 @@ function ClubBrowserView({
 
   return (
     <>
-      {/* 위쪽 색 면: 화면 제목 ~ 검색창과 도우미 버튼 */}
+      {/* 위쪽 영역: 작은 표시 ~ 화면 제목 ~ 검색창 */}
       <PageTop>
-        <h1 className="type-title pt-6 md:pt-10">동아리</h1>
-        <SearchWithChat className="mt-4 md:max-w-[780px]">
-          <form
-            role="search"
-            onSubmit={(event) => {
-              event.preventDefault();
-              router.replace(buildHref(division, text), { scroll: false });
-            }}
-          >
-            <SearchField
-              value={text}
-              onChange={(event) => setText(event.target.value)}
-            />
-          </form>
-        </SearchWithChat>
+        <p className="ui-kicker">CLUBS&nbsp; /&nbsp; {clubs.length}개 동아리</p>
+        <h1 className="type-title mt-2">동아리</h1>
+        <form
+          role="search"
+          className="mt-5 md:mt-6 md:max-w-[530px]"
+          onSubmit={(event) => {
+            event.preventDefault();
+            router.replace(buildHref(division, text), { scroll: false });
+          }}
+        >
+          <SearchField
+            submit
+            value={text}
+            onChange={(event) => setText(event.target.value)}
+          />
+        </form>
       </PageTop>
 
       <PageBody>
         {/* 휴대폰은 여러 줄, 넓은 화면은 한 줄 */}
         <ul
-          className="mt-5 flex flex-wrap gap-2 md:flex-nowrap"
+          className="mt-6 flex flex-wrap gap-2"
           aria-label="분과 선택"
         >
           {CHOICES.map((choice) => {
             const selected = choice === division;
-            // "전체"는 남색 기준, 분과 버튼은 그 분과의 색 (선택되면 진한 바탕 + 흰 글자)
-            const color =
-              choice === ALL_DIVISIONS
-                ? selected
-                  ? "bg-primary text-primary-foreground"
-                  : "bg-muted text-foreground"
-                : selected
-                  ? divisionColor(choice).solid
-                  : divisionColor(choice).soft;
+            // 선택된 버튼은 잉크색 바탕 + 종이색 글자, 나머지는 테두리만
+            const color = selected ? "bg-foreground text-background" : "";
             return (
               <li key={choice}>
                 <Link
@@ -99,7 +91,7 @@ function ClubBrowserView({
                   replace
                   scroll={false}
                   aria-current={selected ? "true" : undefined}
-                  className={`flex h-11 ui-filter items-center px-3.5 font-bold whitespace-nowrap ${color}`}
+                  className={`flex h-11 ui-filter items-center px-3.5 text-[14px] font-bold whitespace-nowrap ${color}`}
                 >
                   {choice}
                 </Link>
@@ -108,13 +100,13 @@ function ClubBrowserView({
           })}
         </ul>
 
-        <p className="type-sub mt-6 text-muted-foreground" aria-live="polite">
+        <p className="ui-kicker mt-7 text-muted-foreground" aria-live="polite">
           {division}
           {query !== "" && ` · "${query}" 검색`} · {results.length}개
         </p>
 
         {results.length > 0 ? (
-          <ul className={`mt-2 ${CLUB_LIST_CLASS}`}>
+          <ul className={`mt-3 ${CLUB_LIST_CLASS}`}>
             {results.map((club) => (
               <li key={club.id}>
                 <ClubRow club={club} />
@@ -122,7 +114,7 @@ function ClubBrowserView({
             ))}
           </ul>
         ) : (
-          <p className="mt-2 border-y border-border py-12 text-center text-muted-foreground">
+          <p className="mt-3 border-y border-border py-12 text-center text-muted-foreground">
             찾는 동아리가 없어요. 다른 말로 검색해 보세요.
           </p>
         )}

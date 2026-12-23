@@ -55,7 +55,7 @@ const COLORS: Record<Division, DivisionColor> = {
   },
 };
 
-/** 목록에 없는 분과 이름이 들어왔을 때 쓰는 기본 색(옅은 면 + 남색) */
+/** 목록에 없는 분과 이름이 들어왔을 때 쓰는 기본 색(옅은 면 + 강조색) */
 const FALLBACK: DivisionColor = {
   soft: "bg-muted text-foreground",
   solid: "bg-primary text-primary-foreground",
